@@ -93,7 +93,7 @@ dev = [
   "setuptools>=84.1.0",
   "coverage[toml]>=7.6.0,<8.0.0",
   "ruff>=0.6.0",
-  "mypy>=1.11.0,<1.12.0",
+  "mypy>=1.11.0,<2.6.0",
   "pyright>=1.1.400",
   "pytest>=8.0.0",
   # Deps opcionales que la suite ejercita: sin ellas, tests de code_graph (networkx) y

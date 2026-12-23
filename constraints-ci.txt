@@ -3,7 +3,7 @@
 # freezes tools whose diagnostics can change without source changes.
 build==1.5.0
 coverage==7.14.0
-mypy==1.11.2
+mypy==2.5.0
 pyinstaller==6.22.3
 pyright==1.1.410
 pytest==9.0.3
