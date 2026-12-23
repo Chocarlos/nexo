@@ -1,0 +1,13 @@
+{
+  "id": "release-readiness",
+  "name": "Preparacion de release",
+  "version": "1.0.0",
+  "api_version": "1",
+  "description": "Audita el cierre de producto, packaging y gates de lanzamiento.",
+  "instructions": "SKILL.md",
+  "tools": ["inspect_project", "search_repo", "run_full_test_suite", "summarize_validation", "final_report"],
+  "tool_scopes": {"run_full_test_suite": "write"},
+  "allowed_modes": ["REVIEW", "VALIDATE", "ANY"],
+  "output_contract": "report",
+  "trust_level": "declarative"
+}

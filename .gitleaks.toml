@@ -1,0 +1,23 @@
+# Configuracion gitleaks del repo (informe #25 item 3.5 / plan item 8).
+#
+# Reglas por defecto COMPLETAS (useDefault) y una allowlist minima y documentada:
+# el repo usa secretos SINTETICOS por diseno en fixtures de redaccion/tests
+# (p.ej. ghp_ABCDEF... en test_process_manager, ghp_abcdefghijklmnop... en los
+# self-checks de redaction). Una clave REAL en codigo productivo o en un path
+# fuera de esta allowlist hace fallar el job secret-scanning de tests.yml.
+#
+# Verificado 17-10-2026: historial completo (1198 commits) escaneado; los 119
+# hallazgos preexistentes eran todos fixtures sinteticos cubiertos por esta
+# allowlist (tests/, *.test.ts(x), scratch_*.py y el historico beta_readiness).
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fixtures sinteticas de tests y scripts de evidencia historicos"
+paths = [
+    '''(^|/)tests/''',
+    '''\.test\.(ts|tsx)$''',
+    '''(^|/)scratch_[^/]*\.py$''',
+    '''(^|/)chatbot/beta_readiness\.py$''',
+]

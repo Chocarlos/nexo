@@ -1,0 +1,2885 @@
+{
+  "$comment": "Generado desde Python; no editar a mano. Ver docs/contracts/desktop-bridge.md.",
+  "schema_version": 1,
+  "contract": "nexo.desktop_bridge",
+  "protocol_version": "0.7.0",
+  "ready_capabilities": {
+    "fields": [
+      "core",
+      "features",
+      "network",
+      "processing",
+      "streaming"
+    ],
+    "core_fields": [
+      "events",
+      "requests"
+    ],
+    "feature_versions": "positive_integer",
+    "announced_features": {
+      "mission_mode": 1,
+      "mission_mode_limits": 1,
+      "turn_details": 1,
+      "turn_outcome": 1,
+      "turn_routing": 1
+    }
+  },
+  "request_types": [
+    "approval.action",
+    "approval.get",
+    "approval.list",
+    "approve",
+    "attachment.cancel",
+    "attachment.extraction",
+    "attachment.extraction.update",
+    "attachment.open",
+    "attachment.remove",
+    "attachment.reveal",
+    "attachment.stage",
+    "attachment.thumbnail",
+    "cancel",
+    "chat",
+    "cloud.policy.get",
+    "cloud.policy.set",
+    "commands.list",
+    "conversation.activate",
+    "conversation.archive",
+    "conversation.create",
+    "conversation.delete",
+    "conversation.get",
+    "conversation.history.get",
+    "conversation.list",
+    "conversation.rename",
+    "conversation.restore",
+    "credentials.delete",
+    "credentials.list",
+    "credentials.set",
+    "diagnostics.action",
+    "diagnostics.get",
+    "diagnostics.run",
+    "effort.set",
+    "graph.ask",
+    "graph.get",
+    "graph.impact",
+    "graph.rebuild",
+    "graph.subgraph",
+    "hello",
+    "isolation.get",
+    "isolation.set",
+    "library.action.commit",
+    "library.action.prepare",
+    "library.get",
+    "library.skill.set",
+    "memory.action",
+    "memory.get",
+    "mission.cancel",
+    "mission.get",
+    "mission.list",
+    "mission.report.get",
+    "mission.resume",
+    "mission.subagents.get",
+    "mode.get",
+    "mode.set",
+    "model.action",
+    "model.list",
+    "model.set",
+    "observability.get",
+    "parallelism.set",
+    "patch.list",
+    "permission.set",
+    "proc.list",
+    "proc.subscribe",
+    "proc.unsubscribe",
+    "project.open",
+    "recovery.decide",
+    "reject",
+    "release.channel",
+    "review.get",
+    "review.worktree.remove",
+    "search.cancel",
+    "shutdown",
+    "status",
+    "tool.run",
+    "working_directory.add"
+  ],
+  "global_request_types": [
+    "conversation.create",
+    "conversation.list",
+    "hello",
+    "parallelism.set",
+    "shutdown"
+  ],
+  "event_types": [
+    "ack",
+    "activity",
+    "approval",
+    "approval.action.result",
+    "approval.get.result",
+    "approval.list.result",
+    "attachment.extraction.result",
+    "attachment.opened",
+    "attachment.progress",
+    "attachment.removed",
+    "attachment.revealed",
+    "attachment.staged",
+    "attachment.thumbnail.result",
+    "busy",
+    "cloud.policy.changed",
+    "commands.catalog",
+    "conversation.catalog",
+    "conversation.changed",
+    "conversation.deleted",
+    "conversation.history",
+    "conversation.history.page",
+    "conversation.scope",
+    "credential.changed",
+    "credentials.catalog",
+    "diagnostics.action.result",
+    "diagnostics.progress",
+    "diagnostics.report",
+    "diagnostics.snapshot",
+    "draft.reset",
+    "effort.changed",
+    "error",
+    "graph.answer",
+    "graph.impact.result",
+    "graph.progress",
+    "graph.snapshot",
+    "graph.subgraph.result",
+    "isolation.changed",
+    "library.action.result",
+    "library.snapshot",
+    "log",
+    "memory.action.result",
+    "memory.snapshot",
+    "message",
+    "mission.cancel.result",
+    "mission.catalog",
+    "mission.extras.snapshot",
+    "mission.report",
+    "mission.resume.result",
+    "mission.snapshot",
+    "mode.changed",
+    "model.action.result",
+    "model.catalog",
+    "model.changed",
+    "observability.snapshot",
+    "parallelism.changed",
+    "permission.change",
+    "permission.warning",
+    "phase",
+    "proc.output",
+    "proc.stream.status",
+    "queued_position",
+    "ready",
+    "release.channel.result",
+    "review.snapshot",
+    "review.worktree.result",
+    "runtime.status",
+    "status",
+    "token",
+    "tool.result",
+    "turn.details",
+    "turn.end",
+    "turn.outcome",
+    "turn.routing",
+    "turn.start"
+  ],
+  "enums": {
+    "approval_kinds": [
+      "action",
+      "cloud_fallback",
+      "patch",
+      "plan",
+      "provider_egress"
+    ],
+    "mission_modes": [
+      "EXPLORE",
+      "PLAN",
+      "BUILD",
+      "REVIEW",
+      "DEBUG",
+      "AUTONOMOUS"
+    ],
+    "response_modes": [
+      "programacion",
+      "depuracion",
+      "explicacion",
+      "revision"
+    ],
+    "response_mode_controls": [
+      "auto",
+      "pinned"
+    ],
+    "cloud_data_categories": [
+      "prompt_text",
+      "conversation_context",
+      "attachments"
+    ],
+    "cloud_routing_statuses": [
+      "none",
+      "returned",
+      "unconfirmed",
+      "awaiting_approval"
+    ],
+    "model_blocker_codes": [
+      "license:cloud_profiles"
+    ],
+    "turn_layer_codes": [
+      "plan",
+      "instructions",
+      "applied",
+      "used",
+      "tool_results"
+    ],
+    "runtime_statuses": [
+      "awaiting_approval",
+      "failed",
+      "idle",
+      "interrupted",
+      "queued",
+      "running"
+    ],
+    "turn_statuses": [
+      "awaiting_approval",
+      "cancelled",
+      "error",
+      "ok"
+    ]
+  },
+  "limits": {
+    "min_parallelism": 1,
+    "max_parallelism": 8,
+    "default_parallelism": 2,
+    "max_attachment_ids": 64,
+    "max_attachment_id_chars": 256,
+    "max_attachment_stage_items": 64,
+    "max_thumbnail_bytes": 262144
+  },
+  "patterns": {
+    "conversation_id": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+    "operation_id": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+    "credential_name": "^[A-Z][A-Z0-9_]{2,63}$"
+  },
+  "requests": {
+    "approval.action": {
+      "fields": [
+        "approval_id",
+        "confirmation_token",
+        "conversation_id",
+        "grant_id",
+        "id",
+        "operation",
+        "type"
+      ],
+      "types": {
+        "approval_id": {
+          "optional": false,
+          "type": "string"
+        },
+        "confirmation_token": {
+          "optional": true,
+          "type": "string"
+        },
+        "grant_id": {
+          "optional": true,
+          "type": "string"
+        },
+        "operation": {
+          "optional": false,
+          "type": "\"open\" | \"approve\" | \"reject\""
+        }
+      }
+    },
+    "approval.get": {
+      "fields": [
+        "approval_id",
+        "conversation_id",
+        "id",
+        "type"
+      ]
+    },
+    "approval.list": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "type"
+      ]
+    },
+    "approve": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "job_id",
+        "token",
+        "turn_id",
+        "type"
+      ]
+    },
+    "attachment.cancel": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "operation_id",
+        "type"
+      ]
+    },
+    "attachment.extraction": {
+      "fields": [
+        "attachment_id",
+        "conversation_id",
+        "id",
+        "type"
+      ]
+    },
+    "attachment.extraction.update": {
+      "fields": [
+        "attachment_id",
+        "conversation_id",
+        "expected_revision",
+        "id",
+        "preview",
+        "type"
+      ],
+      "types": {
+        "attachment_id": {
+          "optional": false,
+          "type": "string"
+        },
+        "conversation_id": {
+          "optional": false,
+          "type": "string"
+        },
+        "expected_revision": {
+          "optional": false,
+          "type": "number"
+        },
+        "preview": {
+          "optional": false,
+          "type": "string"
+        }
+      }
+    },
+    "attachment.open": {
+      "fields": [
+        "attachment_id",
+        "conversation_id",
+        "id",
+        "type"
+      ]
+    },
+    "attachment.remove": {
+      "fields": [
+        "attachment_id",
+        "conversation_id",
+        "id",
+        "type"
+      ]
+    },
+    "attachment.reveal": {
+      "fields": [
+        "attachment_id",
+        "conversation_id",
+        "id",
+        "type"
+      ]
+    },
+    "attachment.stage": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "items",
+        "operation_id",
+        "type"
+      ],
+      "types": {
+        "conversation_id": {
+          "optional": false,
+          "type": "string"
+        },
+        "items": {
+          "optional": false,
+          "type": "AttachmentStageItem[]"
+        },
+        "operation_id": {
+          "optional": false,
+          "type": "string"
+        }
+      }
+    },
+    "attachment.thumbnail": {
+      "fields": [
+        "attachment_id",
+        "conversation_id",
+        "id",
+        "type"
+      ]
+    },
+    "cancel": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "turn_id",
+        "type"
+      ]
+    },
+    "chat": {
+      "fields": [
+        "attachment_ids",
+        "conversation_id",
+        "id",
+        "mission_mode",
+        "text",
+        "type"
+      ],
+      "types": {
+        "attachment_ids": {
+          "optional": true,
+          "type": "string[]"
+        },
+        "conversation_id": {
+          "optional": false,
+          "type": "string"
+        },
+        "mission_mode": {
+          "optional": true,
+          "type": "MissionMode"
+        },
+        "text": {
+          "optional": false,
+          "type": "string"
+        }
+      }
+    },
+    "cloud.policy.get": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "project_id",
+        "type"
+      ],
+      "types": {
+        "project_id": {
+          "optional": true,
+          "type": "string"
+        }
+      }
+    },
+    "cloud.policy.set": {
+      "fields": [
+        "approval_id",
+        "confirmation_token",
+        "consent_version",
+        "conversation_id",
+        "enabled",
+        "id",
+        "prepare",
+        "project_id",
+        "type"
+      ],
+      "types": {
+        "approval_id": {
+          "optional": true,
+          "type": "string"
+        },
+        "confirmation_token": {
+          "optional": true,
+          "type": "string"
+        },
+        "consent_version": {
+          "optional": false,
+          "type": "string"
+        },
+        "enabled": {
+          "optional": false,
+          "type": "boolean"
+        },
+        "prepare": {
+          "optional": true,
+          "type": "boolean"
+        },
+        "project_id": {
+          "optional": true,
+          "type": "string"
+        }
+      }
+    },
+    "commands.list": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "type"
+      ]
+    },
+    "conversation.activate": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "type"
+      ]
+    },
+    "conversation.archive": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "type"
+      ]
+    },
+    "conversation.create": {
+      "fields": [
+        "id",
+        "title",
+        "type"
+      ]
+    },
+    "conversation.delete": {
+      "fields": [
+        "confirmation",
+        "conversation_id",
+        "expected_updated_at",
+        "id",
+        "type"
+      ]
+    },
+    "conversation.get": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "type"
+      ]
+    },
+    "conversation.history.get": {
+      "fields": [
+        "before",
+        "conversation_id",
+        "id",
+        "limit",
+        "type"
+      ]
+    },
+    "conversation.list": {
+      "fields": [
+        "id",
+        "type"
+      ]
+    },
+    "conversation.rename": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "title",
+        "type"
+      ]
+    },
+    "conversation.restore": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "type"
+      ]
+    },
+    "credentials.delete": {
+      "fields": [
+        "conversation_id",
+        "credential_name",
+        "id",
+        "type"
+      ]
+    },
+    "credentials.list": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "type"
+      ]
+    },
+    "credentials.set": {
+      "fields": [
+        "conversation_id",
+        "credential_name",
+        "id",
+        "secret",
+        "type"
+      ]
+    },
+    "diagnostics.action": {
+      "fields": [
+        "approval_id",
+        "confirmation_token",
+        "conversation_id",
+        "id",
+        "license",
+        "operation",
+        "package_id",
+        "type",
+        "version"
+      ],
+      "types": {
+        "approval_id": {
+          "optional": true,
+          "type": "string"
+        },
+        "confirmation_token": {
+          "optional": true,
+          "type": "string"
+        },
+        "license": {
+          "optional": true,
+          "type": "string"
+        },
+        "operation": {
+          "optional": false,
+          "type": "DiagnosticsOperation"
+        },
+        "package_id": {
+          "optional": true,
+          "type": "string"
+        },
+        "version": {
+          "optional": true,
+          "type": "string"
+        }
+      }
+    },
+    "diagnostics.get": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "type"
+      ]
+    },
+    "diagnostics.run": {
+      "fields": [
+        "check",
+        "conversation_id",
+        "id",
+        "type"
+      ],
+      "types": {
+        "check": {
+          "optional": false,
+          "type": "\"doctor\" | \"product\""
+        }
+      }
+    },
+    "effort.set": {
+      "fields": [
+        "conversation_id",
+        "effort",
+        "id",
+        "type"
+      ]
+    },
+    "graph.ask": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "question",
+        "selected_id",
+        "type"
+      ]
+    },
+    "graph.get": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "max_nodes",
+        "type"
+      ]
+    },
+    "graph.impact": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "paths",
+        "type"
+      ]
+    },
+    "graph.rebuild": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "max_nodes",
+        "type"
+      ]
+    },
+    "graph.subgraph": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "max_nodes",
+        "root",
+        "type"
+      ]
+    },
+    "hello": {
+      "fields": [
+        "id",
+        "type"
+      ]
+    },
+    "isolation.get": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "type"
+      ]
+    },
+    "isolation.set": {
+      "fields": [
+        "approval_id",
+        "confirmation_token",
+        "conversation_id",
+        "cpus",
+        "host_on_approval",
+        "id",
+        "image",
+        "memory",
+        "mode",
+        "pids_limit",
+        "prepare",
+        "provider",
+        "session",
+        "type"
+      ],
+      "types": {
+        "approval_id": {
+          "optional": true,
+          "type": "string"
+        },
+        "confirmation_token": {
+          "optional": true,
+          "type": "string"
+        },
+        "cpus": {
+          "optional": true,
+          "type": "string"
+        },
+        "host_on_approval": {
+          "optional": true,
+          "type": "boolean"
+        },
+        "image": {
+          "optional": true,
+          "type": "string"
+        },
+        "memory": {
+          "optional": true,
+          "type": "string"
+        },
+        "mode": {
+          "optional": true,
+          "type": "SandboxMode"
+        },
+        "pids_limit": {
+          "optional": true,
+          "type": "number"
+        },
+        "prepare": {
+          "optional": true,
+          "type": "boolean"
+        },
+        "provider": {
+          "optional": true,
+          "type": "SandboxProvider"
+        },
+        "session": {
+          "optional": true,
+          "type": "SandboxSession"
+        }
+      }
+    },
+    "library.action.commit": {
+      "fields": [
+        "approval_id",
+        "approved",
+        "confirmation_token",
+        "conversation_id",
+        "id",
+        "type"
+      ],
+      "types": {
+        "approval_id": {
+          "optional": false,
+          "type": "string"
+        },
+        "approved": {
+          "optional": false,
+          "type": "boolean"
+        },
+        "confirmation_token": {
+          "optional": false,
+          "type": "string"
+        }
+      }
+    },
+    "library.action.prepare": {
+      "fields": [
+        "action",
+        "archive_path",
+        "conversation_id",
+        "id",
+        "item_id",
+        "type"
+      ],
+      "types": {
+        "action": {
+          "optional": false,
+          "type": "PackageAction"
+        },
+        "archive_path": {
+          "optional": true,
+          "type": "string"
+        },
+        "item_id": {
+          "optional": true,
+          "type": "string"
+        }
+      }
+    },
+    "library.get": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "type"
+      ]
+    },
+    "library.skill.set": {
+      "fields": [
+        "conversation_id",
+        "enabled",
+        "id",
+        "skill_id",
+        "type"
+      ],
+      "types": {
+        "enabled": {
+          "optional": false,
+          "type": "boolean"
+        },
+        "skill_id": {
+          "optional": false,
+          "type": "string"
+        }
+      }
+    },
+    "memory.action": {
+      "fields": [
+        "approval_id",
+        "confirmation_token",
+        "conversation_id",
+        "id",
+        "operation",
+        "pattern_id",
+        "type"
+      ],
+      "types": {
+        "approval_id": {
+          "optional": true,
+          "type": "string"
+        },
+        "confirmation_token": {
+          "optional": true,
+          "type": "string"
+        },
+        "operation": {
+          "optional": false,
+          "type": "MemoryOperation"
+        },
+        "pattern_id": {
+          "optional": true,
+          "type": "string"
+        }
+      }
+    },
+    "memory.get": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "type"
+      ]
+    },
+    "mission.cancel": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "mission_id",
+        "type"
+      ],
+      "types": {
+        "mission_id": {
+          "optional": false,
+          "type": "string"
+        }
+      }
+    },
+    "mission.get": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "type"
+      ]
+    },
+    "mission.list": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "limit",
+        "offset",
+        "type"
+      ],
+      "types": {
+        "limit": {
+          "optional": true,
+          "type": "number"
+        },
+        "offset": {
+          "optional": true,
+          "type": "number"
+        }
+      }
+    },
+    "mission.report.get": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "mission_id",
+        "type"
+      ],
+      "types": {
+        "mission_id": {
+          "optional": false,
+          "type": "string"
+        }
+      }
+    },
+    "mission.resume": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "mission_id",
+        "type"
+      ],
+      "types": {
+        "mission_id": {
+          "optional": false,
+          "type": "string"
+        }
+      }
+    },
+    "mission.subagents.get": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "mission_id",
+        "type"
+      ],
+      "types": {
+        "mission_id": {
+          "optional": true,
+          "type": "string"
+        }
+      }
+    },
+    "mode.get": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "type"
+      ]
+    },
+    "mode.set": {
+      "fields": [
+        "control",
+        "conversation_id",
+        "id",
+        "mode",
+        "type"
+      ],
+      "types": {
+        "control": {
+          "optional": false,
+          "type": "TurnModeControl"
+        },
+        "mode": {
+          "optional": true,
+          "type": "TurnMode"
+        }
+      }
+    },
+    "model.action": {
+      "fields": [
+        "alias",
+        "approval_id",
+        "confirmation_token",
+        "conversation_id",
+        "fallback_order",
+        "id",
+        "model",
+        "operation",
+        "type"
+      ],
+      "types": {
+        "alias": {
+          "optional": true,
+          "type": "string"
+        },
+        "approval_id": {
+          "optional": true,
+          "type": "string"
+        },
+        "confirmation_token": {
+          "optional": true,
+          "type": "string"
+        },
+        "fallback_order": {
+          "optional": true,
+          "type": "string[]"
+        },
+        "model": {
+          "optional": true,
+          "type": "string"
+        },
+        "operation": {
+          "optional": false,
+          "type": "ModelOperation"
+        }
+      }
+    },
+    "model.list": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "type"
+      ]
+    },
+    "model.set": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "model_id",
+        "type"
+      ],
+      "types": {
+        "conversation_id": {
+          "optional": false,
+          "type": "string"
+        },
+        "model_id": {
+          "optional": false,
+          "type": "string"
+        }
+      }
+    },
+    "observability.get": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "type"
+      ]
+    },
+    "parallelism.set": {
+      "fields": [
+        "id",
+        "parallelism",
+        "type"
+      ]
+    },
+    "patch.list": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "type"
+      ]
+    },
+    "permission.set": {
+      "fields": [
+        "apply",
+        "conversation_id",
+        "id",
+        "mode",
+        "type",
+        "warning_accepted"
+      ]
+    },
+    "proc.list": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "type"
+      ]
+    },
+    "proc.subscribe": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "stream_id",
+        "type"
+      ],
+      "types": {
+        "stream_id": {
+          "optional": false,
+          "type": "string"
+        }
+      }
+    },
+    "proc.unsubscribe": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "stream_id",
+        "type"
+      ],
+      "types": {
+        "stream_id": {
+          "optional": false,
+          "type": "string"
+        }
+      }
+    },
+    "project.open": {
+      "fields": [
+        "approval_id",
+        "confirmation_token",
+        "conversation_id",
+        "id",
+        "path",
+        "turn_id",
+        "type"
+      ]
+    },
+    "recovery.decide": {
+      "fields": [
+        "conversation_id",
+        "decision",
+        "id",
+        "operation_id",
+        "type"
+      ],
+      "types": {
+        "decision": {
+          "optional": false,
+          "type": "\"resume\" | \"discard\""
+        },
+        "operation_id": {
+          "optional": false,
+          "type": "string"
+        }
+      }
+    },
+    "reject": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "job_id",
+        "turn_id",
+        "type"
+      ]
+    },
+    "release.channel": {
+      "fields": [
+        "approval_id",
+        "approved",
+        "confirmation_token",
+        "conversation_id",
+        "current_version",
+        "id",
+        "operation",
+        "output_dir",
+        "package_format",
+        "repository",
+        "target",
+        "type"
+      ],
+      "types": {
+        "approval_id": {
+          "optional": true,
+          "type": "string"
+        },
+        "approved": {
+          "optional": true,
+          "type": "boolean"
+        },
+        "confirmation_token": {
+          "optional": true,
+          "type": "string"
+        },
+        "current_version": {
+          "optional": true,
+          "type": "string"
+        },
+        "operation": {
+          "optional": false,
+          "type": "ReleaseChannelOperation"
+        },
+        "output_dir": {
+          "optional": true,
+          "type": "string"
+        },
+        "package_format": {
+          "optional": true,
+          "type": "\"deb\""
+        },
+        "repository": {
+          "optional": true,
+          "type": "string"
+        },
+        "target": {
+          "optional": true,
+          "type": "string"
+        }
+      }
+    },
+    "review.get": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "type"
+      ]
+    },
+    "review.worktree.remove": {
+      "fields": [
+        "approval_id",
+        "confirmation_token",
+        "conversation_id",
+        "id",
+        "target",
+        "type"
+      ],
+      "types": {
+        "approval_id": {
+          "optional": true,
+          "type": "string"
+        },
+        "confirmation_token": {
+          "optional": true,
+          "type": "string"
+        },
+        "target": {
+          "optional": false,
+          "type": "string"
+        }
+      }
+    },
+    "search.cancel": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "search_id",
+        "type"
+      ]
+    },
+    "shutdown": {
+      "fields": [
+        "id",
+        "type"
+      ]
+    },
+    "status": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "type"
+      ]
+    },
+    "tool.run": {
+      "fields": [
+        "approval_id",
+        "args",
+        "confirmation_token",
+        "conversation_id",
+        "id",
+        "name",
+        "turn_id",
+        "type"
+      ]
+    },
+    "working_directory.add": {
+      "fields": [
+        "approval_id",
+        "confirmation_token",
+        "conversation_id",
+        "id",
+        "path",
+        "turn_id",
+        "type"
+      ]
+    }
+  },
+  "events": {
+    "ack": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "operation_id",
+        "type"
+      ]
+    },
+    "activity": {
+      "fields": [
+        "conversation_id",
+        "kind",
+        "payload",
+        "type"
+      ]
+    },
+    "approval": {
+      "fields": [
+        "confirm_strict",
+        "confirmation_token",
+        "conversation_id",
+        "diff",
+        "egress",
+        "files",
+        "job_id",
+        "kind",
+        "risk_class",
+        "risk_level",
+        "risk_reason",
+        "summary",
+        "turn_id",
+        "type"
+      ],
+      "types": {
+        "risk_class": {
+          "optional": true,
+          "type": "string"
+        },
+        "risk_level": {
+          "optional": true,
+          "type": "\"low\" | \"medium\" | \"high\""
+        },
+        "risk_reason": {
+          "optional": true,
+          "type": "string"
+        }
+      }
+    },
+    "approval.action.result": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "result",
+        "type"
+      ],
+      "types": {
+        "result": {
+          "optional": false,
+          "type": "ApprovalActionResult"
+        }
+      }
+    },
+    "approval.get.result": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "item",
+        "type"
+      ],
+      "types": {
+        "item": {
+          "optional": false,
+          "type": "ApprovalItem | null"
+        }
+      }
+    },
+    "approval.list.result": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "items",
+        "type"
+      ],
+      "types": {
+        "items": {
+          "optional": false,
+          "type": "ApprovalItem[]"
+        }
+      }
+    },
+    "attachment.extraction.result": {
+      "fields": [
+        "attachment_id",
+        "conversation_id",
+        "extraction",
+        "id",
+        "type"
+      ]
+    },
+    "attachment.opened": {
+      "fields": [
+        "attachment_id",
+        "conversation_id",
+        "id",
+        "type"
+      ]
+    },
+    "attachment.progress": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "operation_id",
+        "progress",
+        "type"
+      ],
+      "types": {
+        "conversation_id": {
+          "optional": false,
+          "type": "string"
+        },
+        "operation_id": {
+          "optional": false,
+          "type": "string"
+        },
+        "progress": {
+          "optional": false,
+          "type": "AttachmentProgress"
+        }
+      }
+    },
+    "attachment.removed": {
+      "fields": [
+        "attachment_id",
+        "conversation_id",
+        "id",
+        "type"
+      ]
+    },
+    "attachment.revealed": {
+      "fields": [
+        "attachment_id",
+        "conversation_id",
+        "id",
+        "type"
+      ]
+    },
+    "attachment.staged": {
+      "fields": [
+        "attachments",
+        "conversation_id",
+        "id",
+        "operation_id",
+        "type"
+      ],
+      "types": {
+        "attachments": {
+          "optional": false,
+          "type": "AttachmentRef[]"
+        },
+        "conversation_id": {
+          "optional": false,
+          "type": "string"
+        },
+        "operation_id": {
+          "optional": false,
+          "type": "string"
+        }
+      }
+    },
+    "attachment.thumbnail.result": {
+      "fields": [
+        "attachment_id",
+        "conversation_id",
+        "id",
+        "thumbnail",
+        "type"
+      ]
+    },
+    "busy": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "type"
+      ]
+    },
+    "cloud.policy.changed": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "policy",
+        "type"
+      ],
+      "types": {
+        "policy": {
+          "optional": false,
+          "type": "ProjectCloudPolicy"
+        }
+      }
+    },
+    "commands.catalog": {
+      "fields": [
+        "commands",
+        "conversation_id",
+        "type"
+      ]
+    },
+    "conversation.catalog": {
+      "fields": [
+        "active_conversation_id",
+        "conversations",
+        "type"
+      ]
+    },
+    "conversation.changed": {
+      "fields": [
+        "change",
+        "conversation",
+        "conversation_id",
+        "type"
+      ]
+    },
+    "conversation.deleted": {
+      "fields": [
+        "conversation_id",
+        "deleted_conversation_id",
+        "type"
+      ]
+    },
+    "conversation.history": {
+      "fields": [
+        "conversation_id",
+        "messages",
+        "type"
+      ]
+    },
+    "conversation.history.page": {
+      "fields": [
+        "conversation_id",
+        "generation",
+        "id",
+        "messages",
+        "next_before",
+        "reset",
+        "total",
+        "type"
+      ]
+    },
+    "conversation.scope": {
+      "fields": [
+        "conversation_id",
+        "scope",
+        "type"
+      ]
+    },
+    "credential.changed": {
+      "fields": [
+        "action",
+        "conversation_id",
+        "credential_name",
+        "type"
+      ]
+    },
+    "credentials.catalog": {
+      "fields": [
+        "conversation_id",
+        "credentials",
+        "type"
+      ]
+    },
+    "diagnostics.action.result": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "result",
+        "type"
+      ],
+      "types": {
+        "result": {
+          "optional": false,
+          "type": "DiagnosticsActionResult"
+        }
+      }
+    },
+    "diagnostics.progress": {
+      "fields": [
+        "check",
+        "conversation_id",
+        "id",
+        "type"
+      ],
+      "types": {
+        "check": {
+          "optional": false,
+          "type": "DiagnosticsCheck"
+        }
+      }
+    },
+    "diagnostics.report": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "report",
+        "type"
+      ],
+      "types": {
+        "report": {
+          "optional": false,
+          "type": "DiagnosticsReport"
+        }
+      }
+    },
+    "diagnostics.snapshot": {
+      "fields": [
+        "conversation_id",
+        "diagnostics",
+        "id",
+        "type"
+      ],
+      "types": {
+        "diagnostics": {
+          "optional": false,
+          "type": "DiagnosticsView"
+        }
+      }
+    },
+    "draft.reset": {
+      "fields": [
+        "conversation_id",
+        "draft_seq",
+        "turn_id",
+        "type"
+      ]
+    },
+    "effort.changed": {
+      "fields": [
+        "conversation_id",
+        "effort",
+        "type"
+      ]
+    },
+    "error": {
+      "fields": [
+        "code",
+        "conversation_id",
+        "id",
+        "message",
+        "operation_id",
+        "turn_id",
+        "type"
+      ]
+    },
+    "graph.answer": {
+      "fields": [
+        "answer",
+        "conversation_id",
+        "id",
+        "type"
+      ]
+    },
+    "graph.impact.result": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "impact",
+        "type"
+      ]
+    },
+    "graph.progress": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "phase",
+        "type"
+      ]
+    },
+    "graph.snapshot": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "snapshot",
+        "type"
+      ]
+    },
+    "graph.subgraph.result": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "subgraph",
+        "type"
+      ]
+    },
+    "isolation.changed": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "isolation",
+        "type"
+      ],
+      "types": {
+        "isolation": {
+          "optional": false,
+          "type": "IsolationView"
+        }
+      }
+    },
+    "library.action.result": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "result",
+        "type"
+      ],
+      "types": {
+        "result": {
+          "optional": false,
+          "type": "LibraryActionResult"
+        }
+      }
+    },
+    "library.snapshot": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "library",
+        "type"
+      ],
+      "types": {
+        "library": {
+          "optional": false,
+          "type": "LibraryView"
+        }
+      }
+    },
+    "log": {
+      "fields": [
+        "level",
+        "message",
+        "type"
+      ]
+    },
+    "memory.action.result": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "result",
+        "type"
+      ],
+      "types": {
+        "result": {
+          "optional": false,
+          "type": "MemoryActionResult"
+        }
+      }
+    },
+    "memory.snapshot": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "memory",
+        "type"
+      ],
+      "types": {
+        "memory": {
+          "optional": false,
+          "type": "MemoryView"
+        }
+      }
+    },
+    "message": {
+      "fields": [
+        "conversation_id",
+        "text",
+        "turn_id",
+        "type"
+      ]
+    },
+    "mission.cancel.result": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "job_id",
+        "mission_id",
+        "status",
+        "type"
+      ]
+    },
+    "mission.catalog": {
+      "fields": [
+        "catalog",
+        "conversation_id",
+        "id",
+        "type"
+      ],
+      "types": {
+        "catalog": {
+          "optional": false,
+          "type": "MissionCatalog"
+        }
+      }
+    },
+    "mission.extras.snapshot": {
+      "fields": [
+        "conversation_id",
+        "extras",
+        "id",
+        "type"
+      ],
+      "types": {
+        "extras": {
+          "optional": false,
+          "type": "MissionExtrasSnapshot"
+        }
+      }
+    },
+    "mission.report": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "report",
+        "type"
+      ],
+      "types": {
+        "report": {
+          "optional": false,
+          "type": "MissionReport"
+        }
+      }
+    },
+    "mission.resume.result": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "job_id",
+        "mission_id",
+        "status",
+        "type"
+      ]
+    },
+    "mission.snapshot": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "mission",
+        "type"
+      ],
+      "types": {
+        "mission": {
+          "optional": false,
+          "type": "MissionProjection | null"
+        }
+      }
+    },
+    "mode.changed": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "mode",
+        "type"
+      ],
+      "types": {
+        "mode": {
+          "optional": false,
+          "type": "TurnModeState"
+        }
+      }
+    },
+    "model.action.result": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "result",
+        "type"
+      ],
+      "types": {
+        "result": {
+          "optional": false,
+          "type": "ModelActionResult"
+        }
+      }
+    },
+    "model.catalog": {
+      "fields": [
+        "conversation_id",
+        "models",
+        "type"
+      ]
+    },
+    "model.changed": {
+      "fields": [
+        "conversation_id",
+        "model",
+        "type"
+      ]
+    },
+    "observability.snapshot": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "observability",
+        "type"
+      ],
+      "types": {
+        "observability": {
+          "optional": false,
+          "type": "ObservabilityView"
+        }
+      }
+    },
+    "parallelism.changed": {
+      "fields": [
+        "parallelism",
+        "type"
+      ]
+    },
+    "permission.change": {
+      "fields": [
+        "choices",
+        "conversation_id",
+        "mode",
+        "status",
+        "type"
+      ]
+    },
+    "permission.warning": {
+      "fields": [
+        "conversation_id",
+        "mode",
+        "type",
+        "warning"
+      ]
+    },
+    "phase": {
+      "fields": [
+        "conversation_id",
+        "iteration",
+        "message",
+        "stage",
+        "turn_id",
+        "type"
+      ]
+    },
+    "proc.output": {
+      "fields": [
+        "conversation_id",
+        "dropped",
+        "exit_code",
+        "lines",
+        "proc_id",
+        "sequence",
+        "state",
+        "stream_id",
+        "type"
+      ],
+      "types": {
+        "dropped": {
+          "optional": false,
+          "type": "number"
+        },
+        "exit_code": {
+          "optional": false,
+          "type": "number | null"
+        },
+        "lines": {
+          "optional": false,
+          "type": "string[]"
+        },
+        "proc_id": {
+          "optional": false,
+          "type": "string"
+        },
+        "sequence": {
+          "optional": false,
+          "type": "number"
+        },
+        "state": {
+          "optional": false,
+          "type": "ProcessRow[\"state\"]"
+        },
+        "stream_id": {
+          "optional": false,
+          "type": "string"
+        }
+      }
+    },
+    "proc.stream.status": {
+      "fields": [
+        "active",
+        "conversation_id",
+        "id",
+        "stream_id",
+        "type"
+      ],
+      "types": {
+        "active": {
+          "optional": false,
+          "type": "boolean"
+        },
+        "stream_id": {
+          "optional": false,
+          "type": "string"
+        }
+      }
+    },
+    "queued_position": {
+      "fields": [
+        "conversation_id",
+        "operation_id",
+        "position",
+        "type"
+      ],
+      "types": {
+        "conversation_id": {
+          "optional": false,
+          "type": "string"
+        },
+        "operation_id": {
+          "optional": false,
+          "type": "string"
+        },
+        "position": {
+          "optional": false,
+          "type": "number"
+        }
+      }
+    },
+    "ready": {
+      "fields": [
+        "capabilities",
+        "contract",
+        "protocol",
+        "type"
+      ]
+    },
+    "release.channel.result": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "result",
+        "type"
+      ],
+      "types": {
+        "result": {
+          "optional": false,
+          "type": "ReleaseChannelResult"
+        }
+      }
+    },
+    "review.snapshot": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "review",
+        "type"
+      ],
+      "types": {
+        "review": {
+          "optional": false,
+          "type": "ReviewSnapshot"
+        }
+      }
+    },
+    "review.worktree.result": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "result",
+        "type"
+      ],
+      "types": {
+        "result": {
+          "optional": false,
+          "type": "ReviewWorktreeRemoval"
+        }
+      }
+    },
+    "runtime.status": {
+      "fields": [
+        "conversation_id",
+        "operation_id",
+        "recovery",
+        "status",
+        "turn_id",
+        "type"
+      ],
+      "types": {
+        "conversation_id": {
+          "optional": false,
+          "type": "string"
+        },
+        "status": {
+          "optional": false,
+          "type": "RuntimeStatus"
+        }
+      }
+    },
+    "status": {
+      "fields": [
+        "conversation_id",
+        "snapshot",
+        "type"
+      ]
+    },
+    "token": {
+      "fields": [
+        "conversation_id",
+        "draft_seq",
+        "text",
+        "turn_id",
+        "type"
+      ]
+    },
+    "tool.result": {
+      "fields": [
+        "conversation_id",
+        "id",
+        "name",
+        "result",
+        "turn_id",
+        "type"
+      ],
+      "types": {
+        "result": {
+          "optional": false,
+          "type": "Record<string, unknown> & ToolCallDetails"
+        }
+      }
+    },
+    "turn.details": {
+      "fields": [
+        "conversation_id",
+        "details",
+        "turn_id",
+        "type"
+      ],
+      "types": {
+        "details": {
+          "optional": false,
+          "type": "TurnDetails"
+        }
+      }
+    },
+    "turn.end": {
+      "fields": [
+        "conversation_id",
+        "status",
+        "turn_id",
+        "type"
+      ]
+    },
+    "turn.outcome": {
+      "fields": [
+        "conversation_id",
+        "outcome",
+        "recovery_actions",
+        "turn_id",
+        "type"
+      ]
+    },
+    "turn.routing": {
+      "fields": [
+        "call_count",
+        "cloud_status",
+        "cloud_used",
+        "conversation_id",
+        "data_sent",
+        "effective_mode",
+        "effective_model_id",
+        "fallback_chain",
+        "mode_observed",
+        "pinned_mode",
+        "reasons",
+        "requested_model_id",
+        "truncated",
+        "turn_id",
+        "type"
+      ],
+      "types": {
+        "call_count": {
+          "optional": false,
+          "type": "number"
+        },
+        "cloud_status": {
+          "optional": false,
+          "type": "CloudRoutingStatus"
+        },
+        "cloud_used": {
+          "optional": false,
+          "type": "boolean"
+        },
+        "data_sent": {
+          "optional": false,
+          "type": "CloudDataCategory[]"
+        },
+        "effective_mode": {
+          "optional": false,
+          "type": "TurnMode"
+        },
+        "effective_model_id": {
+          "optional": false,
+          "type": "string"
+        },
+        "fallback_chain": {
+          "optional": false,
+          "type": "string[]"
+        },
+        "mode_observed": {
+          "optional": false,
+          "type": "boolean"
+        },
+        "pinned_mode": {
+          "optional": false,
+          "type": "TurnMode | null"
+        },
+        "reasons": {
+          "optional": false,
+          "type": "string[]"
+        },
+        "requested_model_id": {
+          "optional": false,
+          "type": "string"
+        },
+        "truncated": {
+          "optional": false,
+          "type": "boolean"
+        }
+      }
+    },
+    "turn.start": {
+      "fields": [
+        "conversation_id",
+        "turn_id",
+        "type"
+      ]
+    }
+  },
+  "dtos": {
+    "ApprovalItem": {
+      "fields": [
+        "created_at",
+        "id",
+        "job_id",
+        "kind",
+        "project_id",
+        "risk",
+        "session_id",
+        "source",
+        "summary"
+      ]
+    },
+    "AttachmentRef": {
+      "fields": [
+        "attachment_id",
+        "conversation_id",
+        "created_at",
+        "display_name",
+        "extraction_status",
+        "mime_type",
+        "sha256",
+        "size_bytes",
+        "source"
+      ],
+      "types": {
+        "attachment_id": {
+          "optional": false,
+          "type": "string"
+        },
+        "conversation_id": {
+          "optional": false,
+          "type": "string"
+        },
+        "created_at": {
+          "optional": false,
+          "type": "string"
+        },
+        "display_name": {
+          "optional": false,
+          "type": "string"
+        },
+        "extraction_status": {
+          "optional": false,
+          "type": "string"
+        },
+        "mime_type": {
+          "optional": false,
+          "type": "string"
+        },
+        "sha256": {
+          "optional": false,
+          "type": "string"
+        },
+        "size_bytes": {
+          "optional": false,
+          "type": "number"
+        },
+        "source": {
+          "optional": false,
+          "type": "AttachmentSource"
+        }
+      }
+    },
+    "AttachmentStageItem": {
+      "fields": [
+        "source",
+        "source_path"
+      ]
+    },
+    "DiagnosticsCheck": {
+      "fields": [
+        "detail",
+        "message",
+        "name",
+        "optional",
+        "status"
+      ]
+    },
+    "DiagnosticsReport": {
+      "fields": [
+        "checks",
+        "json_path",
+        "kind",
+        "markdown_path",
+        "status"
+      ]
+    },
+    "DiagnosticsView": {
+      "fields": [
+        "api",
+        "data_dir",
+        "isolation",
+        "license",
+        "nexo_version",
+        "project_root",
+        "protocol_version",
+        "updates"
+      ]
+    },
+    "IsolationPreferences": {
+      "fields": [
+        "cpus",
+        "host_on_approval",
+        "image",
+        "memory",
+        "mode",
+        "pids_limit",
+        "provider",
+        "session"
+      ],
+      "types": {
+        "cpus": {
+          "optional": false,
+          "type": "string"
+        },
+        "host_on_approval": {
+          "optional": false,
+          "type": "boolean"
+        },
+        "image": {
+          "optional": false,
+          "type": "string"
+        },
+        "memory": {
+          "optional": false,
+          "type": "string"
+        },
+        "mode": {
+          "optional": false,
+          "type": "SandboxMode"
+        },
+        "pids_limit": {
+          "optional": false,
+          "type": "number"
+        },
+        "provider": {
+          "optional": false,
+          "type": "SandboxProvider"
+        },
+        "session": {
+          "optional": false,
+          "type": "SandboxSession"
+        }
+      }
+    },
+    "IsolationStatus": {
+      "fields": [
+        "available",
+        "can_execute",
+        "kind",
+        "provider",
+        "real",
+        "reason",
+        "risk_profile",
+        "wrapper_ready"
+      ],
+      "types": {
+        "available": {
+          "optional": false,
+          "type": "boolean"
+        },
+        "can_execute": {
+          "optional": false,
+          "type": "boolean"
+        },
+        "kind": {
+          "optional": false,
+          "type": "string"
+        },
+        "provider": {
+          "optional": false,
+          "type": "string"
+        },
+        "real": {
+          "optional": false,
+          "type": "boolean"
+        },
+        "reason": {
+          "optional": false,
+          "type": "string | null"
+        },
+        "risk_profile": {
+          "optional": false,
+          "type": "string | null"
+        },
+        "wrapper_ready": {
+          "optional": false,
+          "type": "boolean"
+        }
+      }
+    },
+    "IsolationView": {
+      "fields": [
+        "confirmation",
+        "env_locked",
+        "preferences",
+        "restart_required",
+        "status"
+      ],
+      "types": {
+        "confirmation": {
+          "optional": true,
+          "type": "SettingsConfirmation"
+        },
+        "env_locked": {
+          "optional": false,
+          "type": "string[]"
+        },
+        "preferences": {
+          "optional": false,
+          "type": "IsolationPreferences"
+        },
+        "restart_required": {
+          "optional": false,
+          "type": "boolean"
+        },
+        "status": {
+          "optional": false,
+          "type": "IsolationStatus"
+        }
+      }
+    },
+    "LibraryView": {
+      "fields": [
+        "extras",
+        "hooks",
+        "mcp",
+        "plugins",
+        "project_root",
+        "skills"
+      ]
+    },
+    "MemoryView": {
+      "fields": [
+        "dream",
+        "index",
+        "operational",
+        "risk"
+      ]
+    },
+    "MissionExtrasSnapshot": {
+      "fields": [
+        "available",
+        "job_id",
+        "kind",
+        "reason",
+        "rows",
+        "truncated"
+      ]
+    },
+    "MissionProjection": {
+      "fields": [
+        "active",
+        "approvals_auto",
+        "approvals_pending",
+        "blocked_reason",
+        "cloud_sends",
+        "files_modified",
+        "goal",
+        "job_id",
+        "mission_id",
+        "mode",
+        "phase",
+        "started_at",
+        "status",
+        "step_limit",
+        "steps",
+        "steps_done",
+        "summary",
+        "tests_run",
+        "tree",
+        "turn_id",
+        "updated_at",
+        "worktree"
+      ]
+    },
+    "ObservabilityView": {
+      "fields": [
+        "activity_log",
+        "data_dir",
+        "egress",
+        "locks",
+        "metrics",
+        "provider_egress_scope",
+        "runs"
+      ]
+    },
+    "PatchRow": {
+      "fields": [
+        "applied_at",
+        "file_count",
+        "patch_id",
+        "rollback_status",
+        "validation"
+      ]
+    },
+    "ProcessRow": {
+      "fields": [
+        "command",
+        "exit_code",
+        "id",
+        "log_tail",
+        "state"
+      ]
+    },
+    "ProjectCloudPolicy": {
+      "fields": [
+        "accepted_at",
+        "available",
+        "configured",
+        "confirmation",
+        "consent_version",
+        "current_consent_version",
+        "enabled",
+        "inherits_global",
+        "project_id",
+        "reason",
+        "requires_reconsent",
+        "updated_at"
+      ],
+      "types": {
+        "accepted_at": {
+          "optional": false,
+          "type": "string | null"
+        },
+        "available": {
+          "optional": false,
+          "type": "boolean"
+        },
+        "configured": {
+          "optional": false,
+          "type": "boolean"
+        },
+        "confirmation": {
+          "optional": true,
+          "type": "SettingsConfirmation"
+        },
+        "consent_version": {
+          "optional": false,
+          "type": "string | null"
+        },
+        "current_consent_version": {
+          "optional": false,
+          "type": "string"
+        },
+        "enabled": {
+          "optional": false,
+          "type": "boolean"
+        },
+        "inherits_global": {
+          "optional": false,
+          "type": "boolean"
+        },
+        "project_id": {
+          "optional": false,
+          "type": "string | null"
+        },
+        "reason": {
+          "optional": false,
+          "type": "string | null"
+        },
+        "requires_reconsent": {
+          "optional": false,
+          "type": "boolean"
+        },
+        "updated_at": {
+          "optional": false,
+          "type": "string | null"
+        }
+      }
+    },
+    "ReviewConflict": {
+      "fields": [
+        "blocked_job_id",
+        "conflict_type",
+        "conflicting_job_ids",
+        "created_at",
+        "existing_mode",
+        "id",
+        "requested_mode",
+        "state",
+        "strategy",
+        "targets"
+      ]
+    },
+    "ReviewGitSummary": {
+      "fields": [
+        "branch",
+        "commits",
+        "staged",
+        "truncated",
+        "unstaged",
+        "untracked"
+      ]
+    },
+    "ReviewRestorePoint": {
+      "fields": [
+        "changed_paths",
+        "created_at",
+        "diff",
+        "patch_id",
+        "risk_class",
+        "rollback_available",
+        "rollback_status",
+        "turn_id"
+      ]
+    },
+    "ReviewSnapshot": {
+      "fields": [
+        "conflicts",
+        "git",
+        "git_available",
+        "project_root",
+        "reason",
+        "restore_points",
+        "worktrees",
+        "worktrees_truncated"
+      ],
+      "types": {
+        "conflicts": {
+          "optional": false,
+          "type": "ReviewConflict[]"
+        },
+        "git": {
+          "optional": false,
+          "type": "ReviewGitSummary | null"
+        },
+        "git_available": {
+          "optional": false,
+          "type": "boolean"
+        },
+        "project_root": {
+          "optional": false,
+          "type": "string"
+        },
+        "reason": {
+          "optional": false,
+          "type": "string | null"
+        },
+        "restore_points": {
+          "optional": false,
+          "type": "ReviewRestorePoint[]"
+        },
+        "worktrees": {
+          "optional": false,
+          "type": "ReviewWorktree[]"
+        },
+        "worktrees_truncated": {
+          "optional": false,
+          "type": "boolean"
+        }
+      }
+    },
+    "ReviewWorktree": {
+      "fields": [
+        "bare",
+        "branch",
+        "changes",
+        "cleanup",
+        "current",
+        "detached",
+        "head",
+        "job_id",
+        "job_status",
+        "mission",
+        "path",
+        "removable"
+      ]
+    },
+    "ReviewWorktreeRemoval": {
+      "fields": [
+        "approval_id",
+        "command",
+        "confirmation_token",
+        "expires_at",
+        "name",
+        "path",
+        "returncode",
+        "status",
+        "stderr",
+        "target"
+      ]
+    },
+    "SettingsConfirmation": {
+      "fields": [
+        "approval_id",
+        "confirmation_token"
+      ],
+      "types": {
+        "approval_id": {
+          "optional": false,
+          "type": "string"
+        },
+        "confirmation_token": {
+          "optional": false,
+          "type": "string"
+        }
+      }
+    },
+    "SubagentRow": {
+      "fields": [
+        "proposed_patch",
+        "role",
+        "state",
+        "summary",
+        "task_id"
+      ]
+    },
+    "ToolCallDetails": {
+      "fields": [
+        "args",
+        "duration_ms"
+      ],
+      "types": {
+        "args": {
+          "optional": true,
+          "type": "Record<string, unknown>"
+        },
+        "duration_ms": {
+          "optional": true,
+          "type": "number | null"
+        }
+      }
+    },
+    "TurnDetails": {
+      "fields": [
+        "changed_paths",
+        "context_limit_tokens",
+        "context_paths",
+        "context_used_tokens",
+        "diff",
+        "layers",
+        "mission_mode",
+        "patch_id",
+        "risk_class",
+        "risk_reason",
+        "rollback_available"
+      ],
+      "types": {
+        "changed_paths": {
+          "optional": false,
+          "type": "string[]"
+        },
+        "context_limit_tokens": {
+          "optional": true,
+          "type": "number | null"
+        },
+        "context_paths": {
+          "optional": false,
+          "type": "string[]"
+        },
+        "context_used_tokens": {
+          "optional": true,
+          "type": "number | null"
+        },
+        "diff": {
+          "optional": false,
+          "type": "string | null"
+        },
+        "layers": {
+          "optional": false,
+          "type": "TurnLayer[]"
+        },
+        "mission_mode": {
+          "optional": false,
+          "type": "MissionMode | null"
+        },
+        "patch_id": {
+          "optional": false,
+          "type": "string | null"
+        },
+        "risk_class": {
+          "optional": false,
+          "type": "string | null"
+        },
+        "risk_reason": {
+          "optional": false,
+          "type": "string | null"
+        },
+        "rollback_available": {
+          "optional": false,
+          "type": "boolean"
+        }
+      }
+    },
+    "TurnLayer": {
+      "fields": [
+        "code",
+        "count",
+        "facts",
+        "id",
+        "summary"
+      ],
+      "types": {
+        "code": {
+          "optional": true,
+          "type": "TurnLayerCode"
+        },
+        "count": {
+          "optional": true,
+          "type": "number"
+        },
+        "facts": {
+          "optional": false,
+          "type": "string[]"
+        },
+        "id": {
+          "optional": false,
+          "type": "TurnLayerId"
+        },
+        "summary": {
+          "optional": false,
+          "type": "string"
+        }
+      }
+    },
+    "TurnModeState": {
+      "fields": [
+        "control",
+        "effective_mode",
+        "pinned_mode"
+      ],
+      "types": {
+        "control": {
+          "optional": false,
+          "type": "TurnModeControl"
+        },
+        "effective_mode": {
+          "optional": false,
+          "type": "TurnMode | null"
+        },
+        "pinned_mode": {
+          "optional": false,
+          "type": "TurnMode | null"
+        }
+      }
+    }
+  }
+}

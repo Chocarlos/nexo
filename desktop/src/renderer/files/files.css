@@ -1,0 +1,49 @@
+/* Visor de archivos (pestaña «Archivos» del panel derecho). Solo tokens de theme.css. */
+
+.fv { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.fv-head { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 14px; border-bottom: 1px solid var(--line); }
+.fv-ic { width: 28px; height: 28px; border-radius: 8px; background: var(--s2); color: var(--tx2); display: flex; align-items: center; justify-content: center; flex: none; }
+.fv-title { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.fv-name { font-size: var(--fsm); font-weight: 600; color: var(--tx); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fv-dir { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: rtl; text-align: left; }
+
+.fv-editor {
+  flex: 1;
+  min-height: 160px;
+  margin: 0;
+  width: 100%;
+  resize: none;
+  border: 0;
+  outline: 0;
+  padding: 12px 14px;
+  background: var(--main);
+  color: var(--tx);
+  font: 12.5px/1.6 var(--mono);
+  tab-size: 4;
+  white-space: pre;
+  overflow: auto;
+}
+.fv-editor:focus-visible { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--acc) 55%, transparent); }
+.fv-editor[readonly] { color: var(--tx2); }
+.fv-ro { white-space: pre-wrap; word-break: break-word; }
+
+.fv-changes { border-top: 1px solid var(--line); padding: 10px 12px; max-height: 280px; overflow: auto; }
+
+.fv-appr { margin: 10px 12px 0; padding: 12px 14px; border-radius: var(--r-lg); border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--line2)); background: var(--s1); display: flex; flex-direction: column; gap: 8px; }
+.fv-appr-t { display: flex; align-items: center; gap: 8px; font-size: var(--fsm); font-weight: 600; color: var(--tx); }
+.fv-appr-t .ic { color: var(--warn); }
+.fv-token { display: flex; flex-direction: column; gap: 6px; }
+.fv-appr-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+.fv-note { display: flex; align-items: center; gap: 8px; margin: 10px 12px 0; font-size: var(--fxs); color: var(--tx2); }
+.fv-bad { color: var(--bad); }
+
+.fv-foot { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 10px 12px; border-top: 1px solid var(--line); }
+.fv-state { display: inline-flex; align-items: baseline; gap: 10px; min-width: 0; }
+.fv-toggle { font-size: var(--fxs); }
+
+.fv-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 40px 24px; text-align: center; }
+.fv-empty .fv-note { margin: 0 0 8px; }
+.fv-empty-ic { width: 40px; height: 40px; border-radius: 12px; background: var(--s2); color: var(--tx3); display: flex; align-items: center; justify-content: center; margin-bottom: 4px; }
+.fv-empty-t { font-size: var(--fsm); font-weight: 600; color: var(--tx); }
+.fv-empty .meta { max-width: 280px; }

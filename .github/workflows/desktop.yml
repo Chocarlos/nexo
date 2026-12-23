@@ -1,0 +1,119 @@
+name: desktop
+on:
+  push:
+    branches: [main, master, pruebas]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      phase:
+        description: "Desktop target"
+        type: choice
+        default: desktop
+        options: [desktop, desktop-macos-x64]
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}${{ inputs.phase == 'desktop-macos-x64' && '-macos-x64' || '' }}
+  cancel-in-progress: true
+env:
+  PYTHONUTF8: "1"
+jobs:
+  # La matriz sale de desktop/target-matrix.json: targets "ci": "push" en cada
+  # push/PR y los "ci": "manual" (macos-x64) solo con phase=desktop-<id>.
+  desktop-matrix:
+    name: desktop QA matrix
+    if: >-
+      github.event_name != 'workflow_dispatch' ||
+      contains(fromJSON('["desktop", "desktop-macos-x64", "full", "all"]'), inputs.phase)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - id: matrix
+        env:
+          PHASE: ${{ github.event_name == 'workflow_dispatch' && inputs.phase || '' }}
+        run: python3 scripts/check_desktop_matrix.py --github-matrix "$PHASE" >> "$GITHUB_OUTPUT"
+
+  desktop:
+    name: desktop QA (${{ matrix.target }}, Node 24)
+    needs: desktop-matrix
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.desktop-matrix.outputs.matrix) }}
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - name: Install Desktop Python dependencies
+        run: python -m pip install -e ".[desktop,dev]" -c constraints-ci.txt
+      - name: Verify canonical Desktop brand assets
+        run: |
+          python scripts/generate_desktop_brand.py
+          python -m pytest tests/test_desktop_brand_assets.py -q
+          git diff --exit-code -- desktop/assets/brand
+      - name: Install Desktop npm dependencies
+        working-directory: desktop
+        run: npm ci
+      - name: Typecheck Desktop
+        working-directory: desktop
+        run: npm run typecheck
+      - name: Test Desktop
+        working-directory: desktop
+        run: npm test
+      - name: Build Desktop renderer/main
+        working-directory: desktop
+        run: npm run build
+      - name: Build unsigned Desktop QA package
+        working-directory: desktop
+        run: npm run dist:dev -- --output-dir "${{ runner.temp }}/nexo-desktop-release-dev"
+      - name: Smoke packaged Desktop sidecar (Windows/macOS)
+        if: matrix.platform != 'linux'
+        run: python scripts/smoke_desktop_packaged.py --release-dir "${{ runner.temp }}/nexo-desktop-release-dev"
+      # ubuntu-24.04 restringe user namespaces sin privilegios (AppArmor), asi que
+      # Chromium cae al helper SUID. Lo configuramos como haria el postinst del .deb
+      # (root:root 4755) en vez de desactivar el sandbox o pasar --no-sandbox.
+      - name: Configure Chromium SUID sandbox helper (Linux)
+        if: matrix.platform == 'linux'
+        env:
+          RELEASE_DIR: ${{ runner.temp }}/nexo-desktop-release-dev
+        run: |
+          shopt -s nullglob
+          helpers=("$RELEASE_DIR"/linux*-unpacked/chrome-sandbox)
+          if [ "${#helpers[@]}" -eq 0 ]; then
+            echo "chrome-sandbox not found under $RELEASE_DIR/linux*-unpacked" >&2
+            exit 1
+          fi
+          for helper in "${helpers[@]}"; do
+            sudo chown root:root "$helper"
+            sudo chmod 4755 "$helper"
+            stat -c '%U:%G %a %n' "$helper"
+          done
+      - name: Smoke packaged Desktop sidecar (Linux)
+        if: matrix.platform == 'linux'
+        run: xvfb-run -a python scripts/smoke_desktop_packaged.py --release-dir "${{ runner.temp }}/nexo-desktop-release-dev"
+      - name: Prepare unsigned Desktop QA artifacts
+        run: >-
+          python scripts/write_desktop_artifact_manifest.py
+          --release-dir "${{ runner.temp }}/nexo-desktop-release-dev"
+          --qa-upload-dir "${{ runner.temp }}/nexo-desktop-qa-upload"
+          --platform "${{ matrix.platform }}" --architecture "${{ matrix.architecture }}"
+      - name: Upload unsigned Desktop QA artifacts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nexo-desktop-qa-${{ matrix.target }}
+          path: ${{ runner.temp }}/nexo-desktop-qa-upload/
+          if-no-files-found: error
+          retention-days: 7

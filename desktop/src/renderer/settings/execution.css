@@ -1,0 +1,8 @@
+.exec-settings { display: grid; gap: 14px; }
+.iso-advanced { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 14px; padding: 4px 18px 14px; align-items: end; }
+.iso-advanced label { display: grid; gap: 4px; font-size: 12px; color: var(--tx2); }
+.exec-roots { padding: 0 18px 14px; }
+.exec-roots p { margin: 0; }
+.exec-roots ul, .exec-env { margin: 0; padding: 0 18px 14px 36px; }
+.exec-roots li, .exec-env li { padding: 3px 0; }
+.exec-env code { color: var(--tx2); }

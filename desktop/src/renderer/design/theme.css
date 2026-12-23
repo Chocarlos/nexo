@@ -1,0 +1,278 @@
+/* Tokens de la direccion visual v1 (aprobada por Carlos el 2026-10-06).
+   Fuente: board «Sistema» de la dirección visual v1 y su hoja compartida.
+   Ejes independientes en <html>:
+     data-theme   = dark | light          (lo resuelve la app: sigue al sistema por defecto)
+     data-density = comfortable | compact
+     data-accent  = blue | indigo | teal | coral
+   Las fuentes (Geist y Geist Mono) van empaquetadas con @fontsource-variable. */
+
+:root,
+[data-theme="dark"] {
+  --app: #121211;
+  --side: #161615;
+  --main: #1a1a19;
+  --s1: #212120;
+  --s2: #292927;
+  --s3: #333331;
+  --line: rgba(255, 255, 255, 0.07);
+  --line2: rgba(255, 255, 255, 0.12);
+  --tx: #ededea;
+  --tx2: #b3b3ad;
+  --tx3: #9b9b96; /* AA: >=4.5 tambien sobre s2/s3 (fila activa); el board usaba #8d8d87 */
+  --ok: #4cbb87;
+  --okw: rgba(76, 187, 135, 0.14);
+  --warn: #f5bd6c; /* AA tambien sobre su tinte apilado (pildora dentro de un callout de aviso): 4,07 con #e8a33d */
+  --warnw: rgba(232, 163, 61, 0.16);
+  --bad: #f0756e;
+  --badf: #c93a32; /* relleno de botones destructivos: texto blanco AA */
+  --badw: rgba(240, 113, 106, 0.14);
+  --addbg: rgba(76, 187, 135, 0.11);
+  --delbg: rgba(240, 113, 106, 0.11);
+  --sh: 0 18px 40px rgba(0, 0, 0, 0.42);
+  --sh-pop: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --scrim: rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
+/* Claro: tx3, ok, warn, bad y los acentos azul/turquesa/coral van un punto mas
+   oscuros que en el board para dar AA (>=4.5:1) como texto sobre app/side/main/s1/s2
+   y sobre sus fondos suaves (--*w). Ratios verificados en design/contrast.test.ts. */
+[data-theme="light"] {
+  --app: #ecece8;
+  --side: #f4f4f1;
+  --main: #fbfbf9;
+  --s1: #ffffff;
+  --s2: #f1f1ed;
+  --s3: #e6e6e1;
+  --line: rgba(28, 28, 22, 0.08);
+  --line2: rgba(28, 28, 22, 0.14);
+  --tx: #1c1c19;
+  --tx2: #4c4c47;
+  --tx3: #676761;
+  --ok: #177149;
+  --okw: rgba(27, 133, 86, 0.1);
+  --warn: #774a03; /* AA tambien sobre su tinte apilado */
+  --warnw: rgba(154, 95, 6, 0.1);
+  --bad: #b4342d;
+  --badf: #b4342d;
+  --badw: rgba(201, 58, 50, 0.09);
+  --addbg: rgba(27, 133, 86, 0.09);
+  --delbg: rgba(201, 58, 50, 0.08);
+  --sh: 0 14px 36px rgba(28, 28, 22, 0.1), 0 1px 2px rgba(28, 28, 22, 0.06);
+  --sh-pop: 0 12px 32px rgba(28, 28, 22, 0.14), 0 0 0 1px rgba(28, 28, 22, 0.08);
+  --scrim: rgba(28, 28, 22, 0.28);
+  color-scheme: light;
+}
+
+/* Acentos [oscuro, claro, relleno]. --acc es el color de texto/trazo, --accf el
+   relleno de botones primarios (texto blanco encima) y --accw el fondo suave. */
+:root,
+[data-accent="blue"] { --acc-d: #6ea8ff; --acc-l: #205dd9; --accf: #2f6ae0; }
+[data-accent="indigo"] { --acc-d: #9d97ff; --acc-l: #5446d6; --accf: #5a4fe0; }
+[data-accent="teal"] { --acc-d: #45c7b3; --acc-l: #0a7367; --accf: #0f7a6d; }
+[data-accent="coral"] { --acc-d: #f19572; --acc-l: #aa4723; --accf: #b8502b; }
+
+:root,
+[data-theme="dark"] { --acc: var(--acc-d); --accw: color-mix(in srgb, var(--acc-d) 16%, transparent); }
+[data-theme="light"] { --acc: var(--acc-l); --accw: color-mix(in srgb, var(--acc-l) 11%, transparent); }
+
+/* Densidad: fuente 14/13, fila 32/28, fila pequena 28/24. */
+:root,
+[data-density="comfortable"] {
+  --fs: 14px;
+  --fsm: 13px;
+  --fxs: 12px;
+  --row: 32px;
+  --rowS: 28px;
+}
+[data-density="compact"] {
+  --fs: 13px;
+  --fsm: 12.5px;
+  --fxs: 11px;
+  --row: 28px;
+  --rowS: 24px;
+}
+
+:root {
+  --font: "Geist Variable", "Geist", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mono: "Geist Mono Variable", "Geist Mono", "Cascadia Mono", Consolas, monospace;
+  /* Motion: solo transform y opacity. Curvas y duraciones compartidas. */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-1: 120ms;
+  --dur-2: 180ms;
+  --dur-3: 240ms;
+  --r-sm: 8px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 18px;
+  /* Barra de titulo: alto fijo; la zona de controles nativos se reserva con
+     env(titlebar-area-*) cuando Electron expone Window Controls Overlay. */
+  --tb-h: 44px;
+  /* Ancho comun de las barras internas: conversaciones, Ajustes, Memoria, Biblioteca y Bandeja. */
+  --nav-w: 272px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--app);
+  color: var(--tx);
+  font-family: var(--font);
+  font-size: var(--fs);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "ss01" on;
+  overflow: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+pre,
+ul,
+ol,
+dl,
+figure,
+fieldset {
+  margin: 0;
+}
+
+a {
+  color: var(--acc);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--acc) 30%, transparent);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--tx3);
+}
+
+:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--s3) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--s3);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--tx3);
+  background-clip: padding-box;
+}
+
+/* --- Keyframes compartidos (solo transform/opacity) --- */
+@keyframes nxlink {
+  0% { stroke-dashoffset: 22; }
+  55%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes nxpulse {
+  0%, 40% { opacity: 0.25; }
+  70%, 100% { opacity: 1; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.97) translateY(-2px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes blink {
+  0%, 45% { opacity: 1; }
+  50%, 95% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes dotFlash {
+  0%, 80%, 100% { opacity: 0.25; }
+  40% { opacity: 1; }
+}
+@keyframes pulse {
+  0% { opacity: 1; }
+  70% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"]) *,
+  :root:not([data-motion="full"]) *::before,
+  :root:not([data-motion="full"]) *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Preferencia de movimiento de Ajustes: «Reducido» equivale a prefers-reduced-motion. */
+[data-motion="reduced"] *,
+[data-motion="reduced"] *::before,
+[data-motion="reduced"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}

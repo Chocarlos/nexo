@@ -1,0 +1,54 @@
+name: Reportar un error
+description: Un comportamiento funcional que falla o produce un resultado incorrecto.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Usa este formulario para errores funcionales reproducibles. Evita publicar
+        credenciales, datos privados o detalles que permitan explotar una vulnerabilidad.
+  - type: input
+    id: version
+    attributes:
+      label: Versión de Nexo
+      description: Versión instalada o commit del checkout; indica también si usas Desktop o CLI.
+      placeholder: Desktop 0.1.0 o commit de desarrollo
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Entorno
+      description: Sistema operativo y versión; backend o proveedor de modelo si interviene en el fallo.
+      placeholder: Windows 11, Ollama local
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducir
+      description: Incluye la acción o comando y un ejemplo mínimo sin datos privados.
+      placeholder: |
+        1. Abrir…
+        2. Ejecutar…
+        3. Observar…
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Resultado esperado
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Resultado observado
+      description: Añade el mensaje de error exacto si existe.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs o capturas
+      description: Opcional. Revisa y elimina tokens, claves, rutas personales y contenido privado antes de adjuntarlos.

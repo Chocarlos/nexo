@@ -1,0 +1,7 @@
+# Extra opcional de recuperacion semantica para Nexo.
+# Nexo funciona completamente sin esto (fallback lexico/heuristico).
+# Instala solo si quieres embeddings / RAG semantico:
+#   pip install -r requirements-semantic.txt
+#   (equivalente a: pip install -e ".[semantic]")
+sentence-transformers>=5.6.0,<6.0.0  # piso 5.6.0: fix GHSA-jhr6-gm9c-rqjv (trust_remote_code); <4 excluia el fix
+transformers>=5.10.0,<6.0.0  # piso de seguridad transitorio: fixes de 6 advisories solo existen desde 5.10.0

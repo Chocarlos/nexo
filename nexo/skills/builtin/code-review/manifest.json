@@ -1,0 +1,12 @@
+{
+  "id": "code-review",
+  "name": "Revision de codigo",
+  "version": "1.0.0",
+  "api_version": "1",
+  "description": "Revisa correctitud, integracion, seguridad y mantenibilidad.",
+  "instructions": "SKILL.md",
+  "tools": ["read_file", "search_repo", "retrieve_context", "final_report"],
+  "allowed_modes": ["REVIEW", "PLAN", "ANY"],
+  "output_contract": "review",
+  "trust_level": "declarative"
+}

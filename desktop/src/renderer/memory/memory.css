@@ -1,0 +1,50 @@
+.memory-layout { display: grid; grid-template-columns: var(--nav-w) minmax(0, 1fr); min-width: 0; height: 100%; }
+.memory-side { gap: 12px; }
+.memory-side nav { display: grid; gap: 3px; }
+.memory-index-card { margin-top: auto; padding: 12px; }
+.memory-index-card .lbl { margin-bottom: 8px; }
+.memory-main { min-width: 0; overflow: auto; background: var(--main); }
+.memory-page { width: min(100%, 900px); margin: 0 auto; padding: 32px 32px 48px; }
+.memory-header { display: flex; flex-direction: column; gap: 6px; margin-bottom: 24px; }
+.memory-description { max-width: 680px; margin: 0; color: var(--tx2); font-size: var(--fsm); }
+.memory-groups { display: grid; gap: 20px; }
+.memory-section { display: grid; gap: 9px; }
+/* Acciones de memoria dentro de la pagina: misma columna y mismo ritmo que los registros, con el selector nativo tematizado. */
+.memory-actions-card { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px; }
+.memory-actions-field { display: flex; flex-direction: column; gap: 6px; max-width: 100%; font-size: var(--fsm); color: var(--tx2); }
+.memory-actions-field select { max-width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--s1); color: var(--tx); font: inherit; }
+.memory-actions-field select:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.memory-pattern { display: grid; grid-template-columns: minmax(0, 1fr); padding: 14px 16px; }
+.memory-pattern + .memory-pattern { border-top: 1px solid var(--line); }
+.memory-pattern h3 { margin: 0 0 5px; font-size: var(--fs); font-weight: 550; }
+.memory-pattern .meta { margin: 3px 0; }
+.memory-empty { display: grid; gap: 12px; justify-items: start; padding: 18px; color: var(--tx2); font-size: var(--fsm); }
+.memory-empty > div { margin-top: 4px; }
+.memory-risk-list { display: grid; gap: 14px; padding: 16px; }
+.memory-risk { display: grid; grid-template-columns: minmax(100px, 1fr) minmax(80px, 2fr) 34px; gap: 12px; align-items: center; }
+.memory-risk .mono { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fxs); }
+.memory-risk progress { width: 100%; height: 7px; accent-color: var(--accf); }
+.memory-doc { position: relative; padding: 16px; }
+.memory-doc-head { display: flex; align-items: flex-start; gap: 12px; justify-content: space-between; margin-bottom: 14px; }
+.memory-doc-head .meta { margin-top: 5px; }
+.memory-code, .memory-editor textarea { max-height: 55vh; overflow: auto; padding: 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--s2); color: var(--tx); font-family: var(--mono); font-size: var(--fxs); line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.memory-editor textarea { width: 100%; min-height: 300px; resize: vertical; }
+.memory-code:focus-visible, .memory-editor textarea:focus-visible { outline: 2px solid var(--accf); outline-offset: 3px; }
+.memory-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+/* El diálogo mide 520 px: actual y propuesto van apilados. */
+.memory-compare { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+.memory-compare > div { min-width: 0; display: grid; gap: 6px; }
+.memory-compare .memory-code { max-height: 30vh; margin: 0; }
+.memory-status { margin: 12px 0 0; color: var(--tx2); font-size: var(--fsm); }
+.memory-status-bad { color: var(--bad); }
+.memory-empty p { margin: 0; }
+.memory-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; }
+.memory-stats p { margin: 0; }
+@media (max-width: 760px) {
+  .memory-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .memory-side nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .memory-index-card { display: none; }
+  .memory-page { padding: 22px 16px 36px; }
+}
+@media (prefers-reduced-motion: reduce) { .memory-layout *, .memory-layout *::before, .memory-layout *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; } }
+.memory-header-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}

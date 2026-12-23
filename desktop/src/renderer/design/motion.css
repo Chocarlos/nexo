@@ -1,0 +1,24 @@
+/* Entradas sin salida del sistema de movimiento (design/motion.tsx). Van en CSS porque
+   corren en el compositor y no dependen de requestAnimationFrame: una pantalla nunca se
+   queda a medio aparecer. Se aplican con una `key` nueva (el elemento se monta otra vez
+   y la animacion vuelve a empezar). Solo transform y opacidad. */
+
+@keyframes nx-screen-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes nx-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Pantalla de una ruta o seccion interna: sube 6 px mientras aparece. */
+.enter-screen { animation: nx-screen-in var(--dur-3) var(--ease-out) both; }
+/* Cambio de contenido dentro del mismo marco (pestana del panel, conversacion). */
+.enter-fade { animation: nx-fade-in var(--dur-2) var(--ease-out) both; }
+
+/* Reducir movimiento del sistema (salvo «Completo» en Ajustes): sin desplazamiento. La
+   preferencia «Reducido» ya anula todas las animaciones desde theme.css. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"]) .enter-screen { animation-name: nx-fade-in; }
+}

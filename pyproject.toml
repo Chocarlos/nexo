@@ -1,0 +1,216 @@
+[build-system]
+requires = ["setuptools>=84.1.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nexo-agent"
+version = "1.0.0"
+description = "Agente de desarrollo local-first: misiones gobernadas por riesgo, cambios con rollback y evidencia auditable"
+readme = "README.md"
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE", "LICENSE-MIT", "LICENSE-APACHE"]
+requires-python = ">=3.10"
+keywords = ["agent", "local-first", "developer-tools", "llm", "ollama", "llama.cpp", "mcp", "code-assistant"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Natural Language :: Spanish",
+  "Natural Language :: English",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Operating System :: MacOS",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+  "requests>=2.33.1,<3.0.0",
+  "PyYAML>=6.0.2,<7.0.0",
+  "pathspec>=0.12.1,<1.0.0",
+]
+
+[project.optional-dependencies]
+# Embeddings opcionales desde Python 3.11, requerido por el piso de seguridad
+# de filelock. En Python 3.10 Nexo conserva el backend local por hashes.
+semantic = [
+  # Piso 5.6.0 = fix GHSA-jhr6-gm9c-rqjv (carga local de modelos ejecutaba
+  # Python custom saltandose trust_remote_code). El rango <4 anterior excluye
+  # el fix y arrastra transformers 4.x con 6 advisories sin correccion en 4.x.
+  "sentence-transformers>=5.6.0,<6.0.0; python_version >= '3.11'",
+  # Piso de seguridad para la transitiva transformers (no la importamos
+  # directo): sus 6 advisories vigentes (GHSA-29pf/69w3/fgcw/x9r9/xrqw y
+  # PYSEC-2025-217) solo tienen fix en la linea 5.x, desde 5.10.0. Sin este
+  # piso, un `uv lock` sin --upgrade puede retener 4.57.6 afectado.
+  "transformers>=5.10.0,<6.0.0; python_version >= '3.11'",
+  # GHSA-v4x8-3wr5-3wq8 y avisos relacionados.
+  "filelock>=4.2.1,<5.0.0; python_version >= '3.11'",
+]
+# Backend opcional de credenciales en Linux/macOS (Secret Service/Keychain).
+# Sin esto el store degrada a archivo con permisos restringidos y lo declara.
+keyring = [
+  "keyring>=24.0.0,<26.0.0",
+]
+# Verificacion local de licencias firmadas Ed25519. Free funciona sin esto; las
+# builds comerciales pueden instalar: pip install -e ".[license]"
+license = [
+  "cryptography>=46.0.7,<51.0.0",
+]
+# Build del sidecar congelado que empaqueta Electron. No es dependencia runtime.
+# Instalar con: pip install -e ".[desktop]"
+desktop = [
+  "pyinstaller>=6.11.0,<7.0.0",
+]
+# Cara terminal interactiva (TUI inmersiva) con Textual (opcional). Sin esto,
+# Nexo cae al REPL + TUI de paneles existente (fallback honesto, sin romper).
+# Instalar con: pip install -e ".[tui]"
+tui = [
+  "textual>=0.80.0,<6.0.0",
+  # Import directo en nexo/terminal/widgets/markdown_message.py (kit F2/F3,
+  # NEXO-7d6.3/7d6.4). Textual ya lo arrastra transitivo
+  # (markdown-it-py[linkify,plugins]>=2.1.0), pero el piso 4.2.0 fija la
+  # version probada por tests/test_terminal_kit_markdown.py (pjm #0269).
+  "markdown-it-py>=4.2.0,<5.0.0",
+]
+# Grafo de codigo multi-lenguaje (TypeScript/JavaScript con tree-sitter). Sin este
+# extra el grafo indexa solo Python, exactamente como antes (degradacion honesta, sin
+# fallos). Instalar con: pip install -e ".[graph-ts]"
+graph-ts = [
+  "tree-sitter>=0.23.0,<1.0.0",
+  "tree-sitter-typescript>=0.23.0,<1.0.0",
+  "tree-sitter-javascript>=0.23.0,<1.0.0",
+]
+# Herramientas de desarrollo: lint, formato y type-checking.
+dev = [
+  "build>=1.2.0,<2.0.0",
+  # setuptools no viene en los venv de Python 3.12 y los tests de packaging lo
+  # importan directo (from setuptools import build_meta). Declararlo aqui asegura
+  # que cualquier entorno `pip install -e .[dev]` (CI, WSL, local) lo tenga.
+  "setuptools>=84.1.0",
+  "coverage[toml]>=7.6.0,<8.0.0",
+  "ruff>=0.6.0",
+  "mypy>=1.11.0,<1.12.0",
+  "pyright>=1.1.400",
+  "pytest>=8.0.0",
+  # Deps opcionales que la suite ejercita: sin ellas, tests de code_graph (networkx) y
+  # de la cara terminal (textual) SALTAN. Declararlas en dev asegura que cualquier
+  # entorno `.[dev]` (CI/WSL/local) corra la suite completa sin skips por dependencia
+  # (NEXO-AUDIT-018). Siguen siendo opcionales en runtime (networkx tiene fallback dict;
+  # textual cae al REPL/TUI) y por eso no van en dependencies del paquete.
+  "networkx>=3.0,<4.0",
+  "textual>=0.80.0,<6.0.0",
+  # Ola E: los tests del grafo TypeScript/JavaScript necesitan el parser (extra graph-ts).
+  "tree-sitter>=0.23.0,<1.0.0",
+  "tree-sitter-typescript>=0.23.0,<1.0.0",
+  "tree-sitter-javascript>=0.23.0,<1.0.0",
+  "types-PyYAML",
+  "types-requests",
+]
+
+[project.urls]
+Homepage = "https://github.com/Chocarlos/nexo"
+Documentation = "https://github.com/Chocarlos/nexo/tree/main/docs"
+Source = "https://github.com/Chocarlos/nexo"
+
+[project.scripts]
+nexo = "nexo.cli:main"
+
+[tool.setuptools]
+
+[tool.setuptools.packages.find]
+include = ["nexo*"]
+
+[tool.setuptools.package-data]
+nexo = ["license_public_keys.json", "defaults/*.yaml", "skills/**/*.json", "skills/**/*.md"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+extend-exclude = [".test_tmp", ".pytest_cache", "benchmarks", "docs", "scripts"]
+
+[tool.ruff.lint]
+# Reglas de alto valor: errores reales, imports, sintaxis moderna y bugbear.
+# E501 (longitud de linea) queda fuera a proposito: el codigo usa lineas largas
+# de forma intencionada y reformatearlas seria restyling, no saneamiento.
+select = ["E", "F", "I", "W", "UP", "B", "C4"]
+ignore = ["E501", "B008", "B905"]
+
+[tool.ruff.lint.per-file-ignores]
+# En tests se relajan reglas convencionalmente ruidosas: variables locales sin
+# usar (scaffolding de asserts/mocks), nombres cortos y asserts de pytest.
+"tests/**" = ["B011", "E402", "F811", "F841", "E741"]
+
+[tool.mypy]
+python_version = "3.10"
+files = ["nexo"]
+# Pragmatico: no exige anotar todo el codigo legacy; detecta errores de tipo
+# reales sin convertir el chequeo en una migracion completa de tipado.
+ignore_missing_imports = true
+follow_imports = "silent"
+check_untyped_defs = false
+disallow_untyped_defs = false
+warn_unused_ignores = false
+warn_redundant_casts = true
+no_implicit_optional = false
+exclude = ["tests/", "benchmarks/", "scripts/", "\\.test_tmp/"]
+# mypy corre como gate de phase1 cuando esta instalado. Quedan desactivados
+# codigos dominados por serializacion legacy via dict[str, object] y por mixins
+# que reciben atributos de la clase concreta que los compone. Tiparlos de raiz
+# es deuda incremental, no un bloqueo para el gate actual.
+disable_error_code = [
+    "attr-defined",
+    "union-attr",
+    "call-overload",
+    "arg-type",
+    "assignment",
+    "return-value",
+    "index",
+    "has-type",
+    "misc",
+]
+
+[[tool.mypy.overrides]]
+module = [
+  "nexo.bridge.intercom",
+  "nexo.conversation_bus",
+  "nexo.egress_policy",
+  "nexo.hook_integrity",
+  "nexo.hooks",
+  "nexo.input_validation",
+  "nexo.lsp.diagnostics",
+  "nexo.patcher",
+  "nexo.runtime.execution_budget",
+  "nexo.runtime.storage",
+  "nexo.shell_runner",
+  "nexo.subagent_acceptance",
+  "nexo.subagent_orchestration",
+  "nexo.subagent_staging",
+  "nexo.test_strategy",
+  "nexo.tools_intercom",
+]
+check_untyped_defs = true
+warn_unused_ignores = true
+enable_error_code = [
+  "attr-defined",
+  "union-attr",
+  "arg-type",
+  "assignment",
+  "return-value",
+  "index",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["nexo"]
+omit = [
+  "tests/*",
+  ".test_tmp/*",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

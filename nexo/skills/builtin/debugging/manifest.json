@@ -1,0 +1,13 @@
+{
+  "id": "debugging",
+  "name": "Debugging",
+  "version": "1.0.0",
+  "api_version": "1",
+  "description": "Reproduce, diagnostica y corrige fallos con evidencia.",
+  "instructions": "SKILL.md",
+  "tools": ["read_file", "search_repo", "run_relevant_tests", "propose_patch"],
+  "tool_scopes": {"run_relevant_tests": "write", "propose_patch": "write"},
+  "allowed_modes": ["DEBUG", "ANY"],
+  "output_contract": "patch",
+  "trust_level": "declarative"
+}

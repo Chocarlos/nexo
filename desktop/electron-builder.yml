@@ -1,0 +1,116 @@
+# Empaquetado de Nexo Desktop (electron-builder).
+#
+# El renderer lo produce Vite en `dist/`; el proceso main y el preload los
+# produce esbuild en `dist-electron/`. El sidecar Python se empaqueta como
+# binario congelado (PyInstaller) por-OS y se copia a `resources/bin/` mediante
+# extraResources (el main lo resuelve en `process.resourcesPath/bin/nexo-bridge`).
+#
+# `npm run dist` y `npm run dist:dir` ejecutan primero
+# `python ../scripts/build_desktop_sidecar.py`, que crea el binario por-OS en
+# resources/bin/<os>/nexo-bridge[.exe] antes de empaquetar.
+
+appId: com.nexo.desktop
+productName: Nexo Desktop
+copyright: Copyright © 2026 Nexo
+
+directories:
+  output: release
+  # Todos los formatos derivan de assets/brand/nexo-mark.svg mediante
+  # scripts/generate_desktop_brand.py; este directorio solo contiene salidas
+  # reproducibles y versionadas del recurso canonico.
+  buildResources: assets/brand/generated
+
+# El main y el renderer ya vienen bundleados; no hace falta node_modules runtime.
+files:
+  - dist/**
+  - dist-electron/**
+  - package.json
+  # No empaquetar sourcemaps dentro del asar (peso + no exponer el fuente).
+  - "!**/*.map"
+
+asar: true
+# Both processes are bundled and have no native npm runtime modules. Rebuilding
+# npm dependencies here can prune a shared worktree node_modules junction.
+npmRebuild: false
+
+# Textos de licencia del producto junto al ejecutable (Contents/ en macOS).
+# Electron/Chromium y otras dependencias conservan sus propios avisos.
+extraFiles:
+  - from: ../LICENSE
+    to: LICENSE
+  - from: ../LICENSE-MIT
+    to: LICENSE-MIT
+  - from: ../LICENSE-APACHE
+    to: LICENSE-APACHE
+
+# Fuses de Electron: electron-builder los fija en el binario empaquetado justo
+# antes de firmar (@electron/fuses). El ejecutable de un paquete no puede
+# convertirse en un Node generico (ELECTRON_RUN_AS_NODE, NODE_OPTIONS,
+# --inspect) y solo carga codigo de un app.asar cuya integridad valida contra
+# el hash embebido en el ejecutable (Windows desde Electron 30, macOS desde 16).
+# Sin tocar: grantFileProtocolExtraPrivileges sigue activo porque el renderer
+# se carga desde file:// (desactivarlo exige servirlo por un protocolo propio)
+# y enableCookieEncryption es un cambio sin vuelta atras que la app no necesita.
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+
+win:
+  target: nsis
+  artifactName: ${productName}-${version}-${arch}.${ext}
+  icon: nexo.ico
+  forceCodeSigning: true
+  signAndEditExecutable: true
+  signExecutable: true
+  signExts:
+    - .exe
+    - .dll
+    - .node
+  signtoolOptions:
+    signingHashAlgorithms:
+      - sha256
+    rfc3161TimeStampServer: http://timestamp.digicert.com
+    timeStampServer: http://timestamp.digicert.com
+  extraResources:
+    - from: resources/bin/win
+      to: bin
+
+nsis:
+  include: installer/installer.nsh
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  installerIcon: nexo.ico
+  uninstallerIcon: nexo.ico
+
+# Release policy: Windows is the primary signed/product-gated desktop target.
+# macOS builds are portability artifacts until Developer ID signing and
+# notarization are wired as an explicit gate.
+mac:
+  target: dmg
+  icon: nexo.icns
+  category: public.app-category.developer-tools
+  artifactName: ${productName}-${version}-${arch}.${ext}
+  extraResources:
+    - from: resources/bin/mac
+      to: bin
+
+# Release policy: Linux packages are portability artifacts, not a product-gated
+# signed release channel. Windows Authenticode remains the primary gate.
+linux:
+  target:
+    - AppImage
+    - deb
+  category: Development
+  # El .deb exige homepage (package.json) y maintainer; sin email de autor en
+  # package.json, el maintainer se declara aqui de forma explicita.
+  maintainer: Nexo
+  vendor: Nexo
+  icon: linux
+  artifactName: ${productName}-${version}-${arch}.${ext}
+  extraResources:
+    - from: resources/bin/linux
+      to: bin

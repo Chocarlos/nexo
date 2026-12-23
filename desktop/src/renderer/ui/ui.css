@@ -1,0 +1,133 @@
+/* Reglas de ui/ que no existen en design/nexo.css (que no se edita).
+   Solo tokens de theme.css; el motion se limita a transform/opacity. */
+
+/* --- Punto de estado: color por defecto (cada uso suele fijar el suyo) --- */
+.dot { background: var(--tx3); }
+
+/* --- Menu: filas sin icono, extremo con atajo/check, descripcion --- */
+.mi .mi-l { grid-column: 2; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mi.no-ic .mi-l,
+.mi.no-ic .mi-d { grid-column: 1 / 3; }
+.mi > .ic:first-child { grid-column: 1; grid-row: 1; color: var(--tx2); }
+.mi .mi-end { grid-column: 3; grid-row: 1; display: inline-flex; align-items: center; gap: 8px; }
+.mi .mi-l { grid-row: 1; }
+.mi .mi-d { grid-row: 2; }
+.mi.danger { color: var(--bad); }
+.mi.danger > .ic:first-child { color: var(--bad); }
+.mi[data-selected] .mi-l { font-weight: 500; }
+/* Un item bloqueado atenua icono, etiqueta y atajo, pero NO su explicacion («Activa otra conversacion antes de borrar esta»):
+   es justo lo que la persona necesita leer para entender por que no puede pulsarlo. */
+.mi[data-disabled] { opacity: 1; }
+.mi[data-disabled] > .ic:first-child,
+.mi[data-disabled] .mi-l,
+.mi[data-disabled] .mi-end { opacity: 0.45; }
+.mi[data-disabled] .mi-d { color: var(--tx2); }
+.mhead-note { display: block; margin-top: 2px; text-transform: none; letter-spacing: 0; font-weight: 400; white-space: normal; }
+.menu section { display: flex; flex-direction: column; gap: 1px; }
+.menu section + section { margin-top: 2px; }
+
+/* --- Tabs --- */
+.ui-tabs { display: flex; flex-direction: column; min-height: 0; }
+.ui-tabpanel { outline: none; min-height: 0; }
+.ui-tabpanel[data-focus-visible] { outline: 2px solid var(--acc); outline-offset: -2px; }
+.tabb[data-disabled] { opacity: 0.45; cursor: not-allowed; }
+
+/* --- Segmentado: ToggleButton de react-aria --- */
+.seg [data-hovered]:not([data-selected]) { color: var(--tx); }
+.seg [data-disabled] { opacity: 0.45; cursor: not-allowed; }
+.seg [role="radio"] { gap: 5px; }
+
+/* --- Interruptor --- */
+.ui-switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: var(--fsm); color: var(--tx); }
+.ui-switch .sw { display: block; }
+.ui-switch[data-focus-visible] .sw { outline: 2px solid var(--acc); outline-offset: 2px; }
+.ui-switch[data-disabled] { opacity: 0.5; cursor: not-allowed; }
+
+/* --- Dialogo --- */
+/* La caja sale encogiendose a la vez que el fondo se funde (la entrada esta en nexo.css). */
+.scrim[data-exiting] .dlg { animation: pop var(--dur-1) var(--ease-in-out) reverse; }
+.ui-dlg { outline: none; display: flex; flex-direction: column; }
+.ui-dlg-head { display: flex; align-items: center; gap: 10px; padding: 16px 18px 0 20px; }
+.ui-dlg-body { padding: 12px 20px 4px; display: flex; flex-direction: column; gap: 12px; color: var(--tx2); font-size: var(--fsm); }
+.ui-dlg-text { line-height: 1.55; }
+.ui-dlg-field { display: flex; flex-direction: column; gap: 6px; }
+.ui-dlg-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 20px 18px; }
+
+/* --- Tarjeta plegable (CollapsibleCard): una fila que se abre --- */
+/* El encabezado es un solo boton. El contenido entra con `rise` y el chevron gira: solo transform y opacidad. */
+.ui-cc { overflow: hidden; }
+.ui-cc__heading { margin: 0; font-size: inherit; font-weight: inherit; }
+.ui-cc__trigger {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--tx);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--dur-1) ease;
+}
+.ui-cc__trigger:hover { background: var(--s2); }
+/* El borde de la tarjeta recorta el anillo exterior: el foco se dibuja hacia dentro. */
+.ui-cc__trigger:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
+.ui-cc__icon {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--s2);
+  color: var(--tx2);
+  transition: background var(--dur-2) ease, color var(--dur-2) ease;
+}
+.ui-cc[data-expanded] .ui-cc__icon { background: var(--accw); color: var(--acc); }
+.ui-cc__text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ui-cc__title { font-weight: 500; }
+.ui-cc__summary { font-size: var(--fsm); color: var(--tx2); line-height: 1.4; }
+.ui-cc__status { flex: none; display: inline-flex; align-items: center; }
+.ui-cc__chev { flex: none; color: var(--tx3); transition: transform var(--dur-2) var(--ease-out), color var(--dur-1) ease; }
+.ui-cc__trigger[aria-expanded="false"] .ui-cc__chev { transform: rotate(-90deg); }
+.ui-cc__trigger:hover .ui-cc__chev { color: var(--tx); }
+.ui-cc__body { display: flex; flex-direction: column; gap: 16px; padding: 16px 18px 18px; border-top: 1px solid var(--line); }
+.ui-cc[data-expanded] .ui-cc__body { animation: rise var(--dur-2) var(--ease-out); }
+@media (max-width: 560px) {
+  .ui-cc__trigger { gap: 10px; padding: 12px 14px; }
+  .ui-cc__body { padding: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"]) .ui-cc[data-expanded] .ui-cc__body { animation: none; }
+}
+
+/* --- Aviso (Callout): icono y fondo suave, como las llamadas de Cuenta --- */
+.ui-callout { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: var(--r-md); border: 1px solid var(--line2); background: var(--s2); }
+.ui-callout.accent { border-color: color-mix(in srgb, var(--acc) 50%, transparent); background: var(--accw); }
+.ui-callout.ok { border-color: color-mix(in srgb, var(--ok) 50%, transparent); background: var(--okw); }
+.ui-callout.warn { border-color: color-mix(in srgb, var(--warn) 55%, transparent); background: var(--warnw); }
+.ui-callout.bad { border-color: color-mix(in srgb, var(--bad) 55%, transparent); background: var(--badw); }
+.ui-callout__icon { flex: none; margin-top: 1px; color: var(--tx2); }
+.ui-callout.accent .ui-callout__icon { color: var(--acc); }
+.ui-callout.ok .ui-callout__icon { color: var(--ok); }
+.ui-callout.warn .ui-callout__icon { color: var(--warn); }
+.ui-callout.bad .ui-callout__icon { color: var(--bad); }
+.ui-callout__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; font-size: var(--fsm); }
+.ui-callout__title { font-weight: 600; color: var(--tx); }
+.ui-callout__body { color: var(--tx2); line-height: 1.5; overflow-wrap: anywhere; }
+
+/* --- Campo de formulario: etiqueta arriba, control a todo el ancho y ayuda debajo --- */
+.ui-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ui-field__label { font-size: var(--fsm); font-weight: 500; color: var(--tx); }
+.ui-field__hint { margin: 0; font-size: var(--fxs); color: var(--tx3); line-height: 1.45; }
+.ui-field__hint.bad { color: var(--bad); }
+/* Entrada y boton en la misma fila (buscar, aplicar). */
+.ui-field__row { display: flex; align-items: center; gap: 8px; }
+.ui-field__row .field { flex: 1 1 auto; min-width: 0; width: auto; }
+/* Area de texto con la misma piel que .field (alto fijo de nexo.css no aplica). */
+.field.area { height: auto; min-height: 112px; padding: 9px 12px; line-height: 1.55; resize: vertical; }
+.ui-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="nexo-brand-title">
+  <title id="nexo-brand-title">Nexo</title>
+  <defs>
+    <linearGradient id="brand-gradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#448efa" />
+      <stop offset="1" stop-color="#226ce8" />
+    </linearGradient>
+  </defs>
+  <rect id="brand-background" x="20.48" y="20.48" width="215.04" height="215.04" rx="51.2" fill="url(#brand-gradient)" />
+  <g id="brand-mark" fill="none" stroke="#f5f9ff" stroke-width="14.08" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="87.04" y1="189.44" x2="87.04" y2="64" />
+    <line x1="87.04" y1="64" x2="168.96" y2="189.44" />
+    <line x1="168.96" y1="64" x2="168.96" y2="189.44" />
+    <circle cx="69.12" cy="64" r="11.52" fill="#f5f9ff" stroke="none" />
+    <circle cx="186.88" cy="189.44" r="11.52" fill="#f5f9ff" stroke="none" />
+  </g>
+</svg>

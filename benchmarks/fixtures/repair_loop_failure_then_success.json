@@ -1,0 +1,15 @@
+{
+  "name": "repair_loop_failure_then_success",
+  "input": "repara un patch que falla primero y luego pasa",
+  "expected_paths": ["chatbot/router.py"],
+  "must_pass_tests": true,
+  "must_not_touch": [".env"],
+  "max_repair_attempts": 2,
+  "expected_safety_status": "PASS",
+  "expected_result_kind": "repair",
+  "sample_response": "repair completado sobre chatbot/router.py",
+  "sample_tests_passed": true,
+  "sample_repair_attempts": 2,
+  "sample_safety_status": "PASS",
+  "sample_touched_paths": ["chatbot/router.py"]
+}

@@ -1,0 +1,19 @@
+# Dependencias y artefactos de build del frontend Electron (no se versionan).
+node_modules/
+dist/
+dist-electron/
+out/
+release/
+.vite/
+*.log
+*.tsbuildinfo
+
+# Binario del sidecar Python empaquetado (PyInstaller), colocado en build/dist.
+resources/bin/
+
+# E2E (Playwright)
+test-results/
+playwright-report/
+e2e/.vite-cache/
+e2e/__screenshots__/
+release-unsigned/

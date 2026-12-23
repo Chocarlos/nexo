@@ -1,0 +1,11 @@
+"""Calculo de precios del carrito."""
+
+
+def apply_discount(price: float, percent: float) -> float:
+    """Devuelve el precio tras aplicar un descuento porcentual (0-100)."""
+    return price * percent / 100
+
+
+def cart_total(prices: list[float], percent: float = 0) -> float:
+    """Suma los precios del carrito y aplica el descuento al total."""
+    return apply_discount(sum(prices), percent)

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      CSP ESTRICTA de produccion: la app no hace red (el bridge es stdio). En DEV,
+      vite.config.ts la relaja via transformIndexHtml (script-src 'unsafe-inline'
+      para el preamble inline de @vitejs/plugin-react + connect-src al dev server
+      /HMR); el build de produccion conserva esta version estricta.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'"
+    />
+    <title>Nexo Desktop</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- Entrypoint del renderer (lo crea el agente renderer). -->
+    <script type="module" src="/src/renderer/main.tsx"></script>
+  </body>
+</html>

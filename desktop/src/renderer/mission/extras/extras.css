@@ -1,0 +1,15 @@
+/* Capacidades de mision ubicadas (.mx-*). Solo tokens y clases de nexo.css. */
+.mx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px; }
+.mx-card { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.mx-head { display: flex; align-items: center; gap: 8px; color: var(--tx2); }
+.mx-title { margin: 0; color: var(--tx); }
+.mx-card pre { max-height: 240px; max-width: 100%; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.mx-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.mx-action { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mx-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.mx-row { display: flex; align-items: center; gap: 8px; padding: 8px 0; flex-wrap: wrap; }
+.mx-row + .mx-row { border-top: 1px solid var(--line); }
+.mx-row__text { flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
+.mx-dest { margin: 0; display: flex; gap: 10px; align-items: baseline; font-size: var(--fsm); }
+.mx-dest dt { color: var(--tx3); }
+.mx-dest dd { margin: 0; }

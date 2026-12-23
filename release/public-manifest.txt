@@ -1,0 +1,92 @@
+# Manifiesto de exportacion publica de Nexo (open core).
+#
+# Este repo es el privado. El repo publico se genera exportando solo los
+# archivos de las secciones [product] y [dev-tooling]:
+#
+#     python scripts/export_public_tree.py --check
+#     python scripts/export_public_tree.py --scan-personal-paths
+#     python scripts/export_public_tree.py --out <directorio-vacio-fuera-del-repo>
+#
+# Formato:
+# - `[seccion]` abre una clasificacion. Secciones validas:
+#     product        se exporta: runtime, Desktop, integraciones, extras, docs de producto
+#     dev-tooling    se exporta: tests, scripts, CI, benchmarks, lockfiles
+#     private        no se exporta: historia interna, capa comercial y lo que depende de ellas
+#     agent-tooling  no se exporta: instrucciones, memoria y estado de agentes
+# - Cada regla es un glob anclado a la raiz del repo, con `/` como separador:
+#     `*` cualquier texto sin cruzar `/`, `?` un caracter que no sea `/`,
+#     `**` como segmento completo: cualquier numero de directorios (tambien cero).
+# - `!glob` resta de ESA seccion lo que sus otras reglas incluirian.
+# - Una linea que empieza por `#` es un comentario; no hay comentarios al final
+#   de una regla (los nombres de archivo pueden contener `#`).
+#
+# Regla exigida por `--check` y tests/test_public_manifest.py: cada archivo
+# trackeado por git pertenece exactamente a una seccion. Un archivo nuevo sin
+# clasificar, o que cae en dos secciones, rompe el check.
+
+[product]
+nexo/**
+desktop/**
+integrations/**
+extras/**
+docs/*.md
+!docs/agent-tools.md
+docs/images/**
+docs/contracts/**
+docs/guide/**
+docs/assets/**
+README.md
+README.en.md
+CONTRIBUTING.md
+CONTRIBUTING.en.md
+SECURITY.md
+SECURITY.en.md
+CODE_OF_CONDUCT.md
+CODE_OF_CONDUCT.en.md
+CHANGELOG.md
+LICENSE
+LICENSE-MIT
+LICENSE-APACHE
+pyproject.toml
+MANIFEST.in
+models.yaml
+risk_policy.default.yaml
+requirements*.txt
+
+[dev-tooling]
+tests/**
+!tests/test_gap_matrix.py
+!tests/tools/test_issue_license.py
+scripts/**
+benchmarks/**
+pruebas-nexo/**
+release/**
+.github/**
+pytest.ini
+constraints-ci.txt
+constraints-sidecar.txt
+uv.lock
+.gitignore
+.gitattributes
+.git-blame-ignore-revs
+.gitleaks.toml
+
+[private]
+internal/**
+# Evidencia de auditoria de seguridad (PR2, file:linea de revisiones internas):
+# privada por defecto; publicarla es una decision explicita.
+docs/security/**
+# Tests que leen internal/: siguen en tests/ para la suite del repo privado.
+tests/test_gap_matrix.py
+tests/tools/test_issue_license.py
+
+[agent-tooling]
+AGENTS.md
+CLAUDE.md
+docs/agent-tools.md
+.agents/**
+.beads/**
+.projectmem/**
+.serena/**
+.mcp.example.json
+tools/mcp-inspector/**

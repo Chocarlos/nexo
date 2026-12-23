@@ -1,0 +1,12 @@
+{
+  "id": "security-review",
+  "name": "Auditoria de seguridad",
+  "version": "1.0.0",
+  "api_version": "1",
+  "description": "Audita secretos, permisos, egress, paths y bypasses.",
+  "instructions": "SKILL.md",
+  "tools": ["read_file", "search_repo", "classify_patch_risk", "final_report"],
+  "allowed_modes": ["REVIEW", "DEBUG", "ANY"],
+  "output_contract": "review",
+  "trust_level": "declarative"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "planning",
+  "name": "Planificacion",
+  "version": "1.0.0",
+  "api_version": "1",
+  "description": "Convierte objetivos en planes verificables y contract-fit.",
+  "instructions": "SKILL.md",
+  "tools": ["inspect_project", "search_repo", "retrieve_context", "final_report"],
+  "resources": [],
+  "requires": [],
+  "allowed_modes": ["PLAN", "ANY"],
+  "output_contract": "report",
+  "trust_level": "declarative"
+}

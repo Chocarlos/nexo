@@ -1,0 +1,50 @@
+/* Mision en curso (Mision.dc.html). Motion solo transform/opacity. */
+.ms-card { border: 1px solid var(--line2); border-radius: 16px; background: var(--s1); box-shadow: var(--sh); padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; animation: rise 240ms var(--ease-out); }
+/* En la conversacion el resumen va fuera del scroll de mensajes (.cv-scroll), que sigue
+   siendo el unico dueno del desplazamiento de la transcripcion. El resumen no pasa del
+   75 % del alto: si no cabe, la tarjeta desplaza su propio contenido en lugar de dejar
+   la transcripcion a 0 px o pintarse encima de ella. */
+.conv-scroll > .conv-mission { flex: 0 1 auto; min-height: 0; max-height: 75%; display: flex; flex-direction: column; }
+.conv-mission > .ms-card { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.ms-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ms-goal { font-size: 16px; font-weight: 500; line-height: 1.45; text-wrap: pretty; }
+.ms-phases { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ms-phase { display: inline-flex; align-items: center; gap: 6px; }
+/* Como el board Mision.dc.html (.phase): contorno --line2 sin relleno; pendiente --tx3,
+   hecha --tx2, actual en acento. Sin relleno el texto queda sobre la tarjeta (--s1) y
+   cumple AA con los tokens (design/contrast.test.ts); el verde sobre --okw no llegaba. */
+.ms-phase-t { display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border-radius: 999px; font-size: var(--fxs); color: var(--tx3); border: 1px solid var(--line2); }
+.ms-phase.done .ms-phase-t { color: var(--tx2); }
+.ms-phase.current .ms-phase-t { border-color: transparent; color: var(--acc); background: var(--accw); font-weight: 600; }
+.ms-progress { display: flex; align-items: center; gap: 10px; }
+.ms-bar { position: relative; flex: 1; height: 6px; border-radius: 999px; background: var(--s3); overflow: hidden; }
+.ms-fill { position: absolute; inset: 0; border-radius: 999px; background: var(--accf); transform-origin: left; transition: transform var(--dur-3) var(--ease-out); }
+.ms-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.ms-step { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 32px; }
+.ms-step-t { font-size: var(--fsm); }
+.ms-step.pending .ms-step-t { color: var(--tx3); }
+.ms-mark { width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.ms-mark.done { background: var(--okw); color: var(--ok); }
+.ms-mark.run { background: var(--accw); color: var(--acc); }
+.ms-mark.fail { background: var(--badw); color: var(--bad); }
+.ms-mark.todo { border: 1.5px dashed var(--line2); }
+.ms-tree-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.ms-tree { list-style: none; margin: 0; padding: 10px 10px 14px; flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 1px; }
+.ms-node { display: flex; align-items: center; gap: 8px; min-height: 30px; padding-right: 8px; border-radius: 8px; font-size: var(--fsm); }
+.ms-node.running { background: var(--accw); }
+.ms-node.running .meta { color: var(--tx); }
+.ms-node.pending .ttl { color: var(--tx3); }
+.ms-node .ms-mark { width: 16px; height: 16px; }
+.ms-tree-foot { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--line); }
+.ms-foot-row { display: flex; align-items: center; gap: 8px; font-size: var(--fsm); color: var(--tx2); }
+
+/* Resumen plegado: una sola línea (estado, objetivo, progreso). Solo transform en el chevron. */
+.ms-card.ms-compact { flex-direction: row; align-items: center; gap: 10px; padding: 8px 12px; animation: none; }
+.ms-goal-line { flex: 1; min-width: 0; font-size: var(--fsm); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ms-compact-progress { flex: none; white-space: nowrap; }
+.ms-toggle { flex: none; }
+.ms-chev { transition: transform var(--dur-2) var(--ease-out); }
+.ms-chev.collapsed { transform: rotate(-90deg); }
+@media (prefers-reduced-motion: reduce) { :root:not([data-motion="full"]) .ms-chev { transition: none; } }
+.ms-blocked { margin: 0; color: var(--warn); overflow-wrap: anywhere; }
+.ms-final { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }

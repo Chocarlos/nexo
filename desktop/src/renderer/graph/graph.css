@@ -1,0 +1,161 @@
+/* Grafo de codigo (Grafo.dc.html). Todo bajo .gr para no chocar con otras areas.
+   Motion solo con transform/opacity y respetando reduced-motion. Colores solo de tokens. */
+
+.gr { flex: 1; min-height: 0; min-width: 0; display: flex; background: var(--main); }
+.gr-state { align-items: flex-start; justify-content: center; overflow: auto; padding: 32px 20px; }
+
+/* --- Estado no disponible / consulta real --- */
+.gr-unavailable { width: min(640px, 100%); display: flex; flex-direction: column; gap: 16px; }
+.gr-unavailable-card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--s1); max-width: 640px; }
+.gr-unavailable-card p { margin: 0; }
+.gr-unavailable-title { font-weight: 600; font-size: var(--fs); }
+.gr-lookup { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.gr-lookup p { margin: 0; }
+.gr-lookup-form { display: flex; gap: 8px; flex-wrap: wrap; }
+.gr-lookup-form .field { flex: 1 1 240px; min-width: 0; }
+.gr-lookup-error { color: var(--bad); font-size: var(--fsm); display: flex; gap: 6px; align-items: center; }
+.gr-lookup-result { display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
+.gr-lookup-path { font-size: 13px; font-weight: 500; overflow-wrap: anywhere; }
+.gr-lookup-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.gr-lookup-list li { font-size: 12px; color: var(--tx2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: rtl; text-align: left; }
+
+/* --- Columna de controles --- */
+.gr-side { flex: 0 0 300px; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 14px 10px; background: var(--side); border-right: 1px solid var(--line); overflow: auto; }
+.gr-side .gs-title { padding: 0 6px; margin: 0; }
+.gs-box { display: flex; flex-direction: column; gap: 8px; padding: 12px; margin: 4px 0; border: 1px solid var(--line); border-radius: 12px; background: var(--s1); }
+.gs-box p { margin: 0; }
+.gs-status { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.gs-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; font-size: var(--fsm); }
+.gs-search { position: relative; }
+.gs-search .ic { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--tx3); pointer-events: none; }
+.gs-search .field { padding-left: 32px; width: 100%; box-sizing: border-box; }
+.gr-side .gs-levels { margin-top: 4px; align-self: stretch; }
+.gr-side .gs-levels > * { flex: 1; }
+.gr-side .gs-lbl { padding: 12px 6px 2px; margin: 0; display: flex; align-items: baseline; gap: 8px; }
+.gr-side .gs-row { min-height: 30px; }
+.gr-side .gs-row input[type="checkbox"] { margin: 0; accent-color: var(--accf); }
+.gr-side .gs-row[aria-pressed="true"] { background: var(--s3); color: var(--tx); }
+.gr-side .gs-pad { padding: 0 6px; margin: 0; }
+.gs-saved { display: flex; align-items: center; gap: 2px; }
+.gs-saved .row { flex: 1; min-width: 0; }
+.gs-name { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; padding: 4px 0; }
+.gs-name .field { flex: 1 1 140px; min-width: 0; }
+
+/* --- Lista de nodos (virtualizada) --- */
+.gl-list { position: relative; height: clamp(180px, 38vh, 420px); flex: none; overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--s1); }
+.gl-list:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+.gl-space { position: relative; width: 100%; }
+.gl-row { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 8px; padding: 0 10px; cursor: pointer; color: var(--tx2); font-size: 12px; }
+.gl-row:hover { background: var(--s2); color: var(--tx); }
+.gl-row.on { background: var(--s3); color: var(--tx); }
+.gl-row .ttl { min-width: 0; }
+.gl-rel { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--tx3); }
+.gl-row.rel-sel .gl-rel { background: var(--acc); box-shadow: 0 0 0 3px var(--accw); }
+.gl-row.rel-dep .gl-rel { background: var(--acc); }
+.gl-row.rel-dnt .gl-rel,
+.gl-row.rel-chain .gl-rel { background: var(--warn); }
+
+/* --- Lienzo --- */
+.gr-main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.gr .gcanvas {
+  position: relative;
+  flex: 1;
+  min-height: 360px;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  background-color: var(--main);
+  background-image: radial-gradient(var(--line2) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.gr .gcanvas:active { cursor: grabbing; }
+.gr .gcanvas:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
+.gr .gsvg,
+.gr .gcanvas-surface { position: absolute; inset: 0; }
+.gr .gcanvas-empty { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; }
+.gr .gcanvas-mode { position: absolute; left: 14px; top: 64px; }
+.gr .gcanvas-overlay { position: absolute; inset: 0; pointer-events: none; }
+.gr .gcanvas-overlay > * { pointer-events: auto; }
+
+.gr .gedge { stroke: var(--line2); stroke-width: 1.2; vector-effect: non-scaling-stroke; fill: none; }
+.gr .gedge.hot { stroke: var(--acc); stroke-width: 1.8; }
+.gr .gedge.in { stroke: var(--warn); stroke-width: 1.8; }
+.gr .gedge.tst { stroke-dasharray: 4 4; }
+
+.gr .gnode { cursor: pointer; transition: opacity var(--dur-2) ease; }
+.gr .gnode .gpill { fill: var(--s1); stroke: var(--line2); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.gr .gnode text { fill: var(--tx); font-family: var(--mono); font-size: 11.5px; pointer-events: none; }
+.gr .gnode.test .gpill { stroke-dasharray: 3 3; }
+.gr .gnode.test text { fill: var(--tx2); }
+.gr .gnode.sel .gpill { stroke: var(--acc); stroke-width: 2.4; }
+.gr .gnode.sel text { font-weight: 600; }
+.gr .gnode.dnt .gpill,
+.gr .gnode.chain .gpill { stroke: var(--warn); stroke-width: 1.8; }
+.gr .gnode.dep .gpill { stroke: var(--acc); stroke-width: 1.8; }
+.gr .gnode.tst .gpill { stroke: var(--tx3); }
+.gr .gnode.asked .gpill { stroke: var(--acc); stroke-width: 2.2; }
+/* Atenuado: la forma del nodo se desvanece mucho, pero el texto conserva AA (>= 4.5:1 con --tx sobre --s1 en ambos
+   temas, fijado en graphDimContrast.test.ts). Con opacity 0.32 en todo el grupo la etiqueta medía 2,05:1. */
+.gr .gnode.dim { opacity: 1; }
+.gr .gnode.dim .gpill,
+.gr .gnode.dim circle { opacity: 0.32; }
+.gr .gnode.dim text { opacity: 0.62; }
+
+/* --- Pregunta al grafo, leyenda y zoom --- */
+.gr .ask { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); width: min(560px, calc(100% - 28px)); display: flex; gap: 8px; align-items: center; padding: 6px 6px 6px 12px; border-radius: 14px; background: var(--s1); border: 1px solid var(--line2); box-shadow: var(--sh); }
+.gr .ask .ic { color: var(--acc); }
+.gr .ask input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--tx); font-size: var(--fsm); }
+.gr .ask:focus-within { outline: 2px solid var(--acc); outline-offset: 1px; }
+.gr .gr-answer { position: absolute; left: 50%; top: 66px; transform: translateX(-50%); width: min(560px, calc(100% - 28px)); padding: 10px 12px 6px; border-radius: 12px; background: var(--s1); border: 1px solid var(--line2); box-shadow: var(--sh); font-size: var(--fsm); }
+.gr .gr-answer.bad { border-color: var(--bad); }
+.gr .gr-answer p { margin: 0 0 4px; overflow-wrap: anywhere; }
+.gr .gr-answer-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.gr .legend { position: absolute; left: 14px; bottom: 14px; display: flex; gap: 14px; flex-wrap: wrap; padding: 8px 12px; border-radius: 10px; background: var(--s1); border: 1px solid var(--line); font-size: 12px; color: var(--tx2); max-width: calc(100% - 96px); }
+.gr .legend span { display: inline-flex; align-items: center; gap: 6px; }
+.gr .lg-line { display: inline-block; width: 16px; height: 0; border-top: 2px solid var(--acc); }
+.gr .lg-line.warn { border-top-color: var(--warn); }
+.gr .lg-line.tst { border-top: 2px dashed var(--tx3); }
+.gr .zoom { position: absolute; right: 14px; bottom: 14px; display: flex; flex-direction: column; border-radius: 10px; background: var(--s1); border: 1px solid var(--line); overflow: hidden; }
+
+/* --- Inspector --- */
+.gr-pane { flex: 0 0 360px; min-width: 0; display: flex; flex-direction: column; background: var(--side); border-left: 1px solid var(--line); overflow: auto; }
+.gr-pane-empty { padding: 24px 16px; margin: 0; }
+.gi-head { padding: 16px 16px 12px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid var(--line); }
+.gi-head p { margin: 0; }
+.gi-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.gi-path { font-size: 13px; font-weight: 500; overflow-wrap: anywhere; }
+.gi-desc { font-size: var(--fsm); color: var(--tx2); }
+.gi-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+.gi-body p { margin: 0; }
+.gr .met { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.gr .met > div { padding: 10px 12px; border-radius: 10px; background: var(--s2); display: flex; flex-direction: column; gap: 1px; }
+.gr .met dd { margin: 0; }
+.gr .met b { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.gi-ceiling { display: flex; flex-direction: column; gap: 6px; }
+.gi-ceiling-head { display: flex; align-items: center; gap: 8px; font-size: var(--fsm); }
+.gi-ceiling-head > :first-child { flex: 1; }
+.gi-list { display: flex; flex-direction: column; }
+.gi-list .row { min-height: 30px; }
+.gi-list .row .ttl { font-size: 12px; direction: rtl; text-align: left; }
+.gi-body .ui-tabpanel { display: flex; flex-direction: column; gap: 4px; padding-top: 8px; }
+.gi-body .lbl { padding-top: 6px; }
+.gi-actions { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 6px; }
+.gi-note { min-height: 18px; display: flex; align-items: center; gap: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gr .gnode { transition: none; }
+}
+
+/* --- Ventanas estrechas: la columna de controles y el inspector pasan debajo del lienzo --- */
+@media (max-width: 1180px) {
+  .gr-side { flex-basis: 260px; }
+  .gr-pane { flex-basis: 300px; }
+}
+@media (max-width: 900px) {
+  .gr:not(.gr-state) { flex-direction: column; overflow: auto; }
+  .gr-side { flex: none; border-right: 0; border-bottom: 1px solid var(--line); overflow: visible; }
+  .gr-main { flex: none; min-height: 420px; order: -1; }
+  .gr-pane { flex: none; border-left: 0; border-top: 1px solid var(--line); overflow: visible; }
+  .gr .legend { display: none; }
+}

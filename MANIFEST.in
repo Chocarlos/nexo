@@ -1,0 +1,36 @@
+# Política de empaquetado del sdist (auditoría 2026-06-26, hallazgo "sdist no
+# autoconsistente").
+#
+# El producto distribuible es el paquete `nexo`, el módulo `main` y la CLI
+# `nexo`. La QA interna (tests/) y el utillaje de desarrollo (benchmarks/,
+# scripts/, docs/, internal/, etc.) NO forman parte de la distribución.
+#
+# setuptools auto-incluye `tests/test*.py` en el sdist por defecto (add_defaults),
+# pero NO arrastra sus dependencias de soporte (tests/fake_model_providers,
+# benchmarks/, helpers de scripts/). El resultado era un sdist que incluía tests
+# imposibles de colectar (ImportError por recursos ausentes). Se podan para que
+# el sdist sea autoconsistente: contiene solo lo necesario para construir e
+# instalar el producto.
+
+prune tests
+prune benchmarks
+prune scripts
+prune docs
+prune internal
+prune integrations
+prune pruebas-nexo
+prune graphify-out
+prune build
+prune .github
+
+global-exclude *.pyc
+global-exclude __pycache__/*
+
+# Datos de runtime/producto que sí deben viajar en el sdist (para poder
+# construir un wheel funcional y reproducir el comportamiento por defecto).
+include README.md
+include LICENSE-MIT
+include LICENSE-APACHE
+include risk_policy.default.yaml
+include models.yaml
+include pytest.ini

@@ -1,0 +1,14 @@
+{
+  "id": "repository-exploration",
+  "name": "Exploracion de repositorio",
+  "version": "1.0.0",
+  "api_version": "1",
+  "description": "Inspecciona un repositorio y construye contexto con evidencia.",
+  "instructions": "SKILL.md",
+  "tools": ["inspect_project", "search_repo", "retrieve_context", "read_file"],
+  "resources": [],
+  "requires": [],
+  "allowed_modes": ["EXPLORE", "PLAN", "ANY"],
+  "output_contract": "report",
+  "trust_level": "declarative"
+}

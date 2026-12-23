@@ -1,0 +1,13 @@
+{
+  "id": "implementation",
+  "name": "Implementacion",
+  "version": "1.0.0",
+  "api_version": "1",
+  "description": "Implementa cambios pequenos con contratos y pruebas.",
+  "instructions": "SKILL.md",
+  "tools": ["read_file", "search_repo", "propose_patch", "run_relevant_tests"],
+  "tool_scopes": {"propose_patch": "write", "run_relevant_tests": "write"},
+  "allowed_modes": ["BUILD", "DEBUG"],
+  "output_contract": "patch",
+  "trust_level": "declarative"
+}

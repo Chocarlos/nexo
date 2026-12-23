@@ -1,0 +1,27 @@
+/* Aprobación compartida por chat y Bandeja. Conserva las medidas de Conversación
+   y usa los tokens de theme.css y las primitivas visuales de nexo.css. */
+.cv-appr-wrap { display: flex; flex-direction: column; gap: 12px; min-width: 0; font-size: var(--fs); }
+.cv-appr { border: 1px solid var(--line2); border-radius: 14px; background: var(--s1); box-shadow: var(--sh); overflow: hidden; outline: none; }
+.cv-appr:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.cv-appr-head { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px 10px; }
+.cv-appr-icon { width: 32px; height: 32px; border-radius: 9px; background: var(--warnw); color: var(--warn); display: flex; align-items: center; justify-content: center; flex: none; }
+.cv-appr-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cv-appr-text p { margin: 0; }
+.cv-appr-title { font-size: inherit; font-weight: 600; }
+.cv-appr-summary { color: var(--tx2); font-size: var(--fsm); overflow-wrap: anywhere; white-space: pre-wrap; }
+.cv-appr-files { list-style: none; margin: 0; padding: 0 16px 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cv-appr-files .tag { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: rtl; text-align: left; color: var(--tx2); }
+.cv-appr-changes { padding: 0 16px 10px; display: flex; flex-direction: column; gap: 8px; }
+.cv-appr-toggle { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; min-height: 24px; }
+.cv-appr-strict { display: flex; flex-direction: column; gap: 6px; padding: 4px 16px 10px; }
+.cv-appr-strict-lead { margin: 0; display: flex; gap: 6px; align-items: flex-start; font-size: var(--fsm); color: var(--tx2); }
+.cv-appr-strict-lead .ic { margin-top: 2px; color: var(--warn); }
+.cv-appr .field.is-invalid { border-color: var(--bad); }
+.cv-appr-token-status.ok { color: var(--ok); }
+.cv-appr-foot { display: flex; align-items: center; gap: 8px; padding: 12px 16px 14px; flex-wrap: wrap; }
+.cv-appr-foot .grow { flex: 1; }
+.cv-appr-wait { display: flex; align-items: center; gap: 8px; color: var(--tx2); font-size: var(--fsm); }
+.cv-appr-diff-list { display: flex; flex-direction: column; gap: 8px; margin: 0 0 0.75em; }
+.cv-appr-diff-list:last-child { margin-bottom: 0; }
+.cv-appr-diff { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--main); display: flex; flex-direction: column; min-width: 0; }
+.cv-appr-diff .dv { flex: none; }

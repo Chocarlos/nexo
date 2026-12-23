@@ -1,0 +1,20 @@
+policies:
+  READ_ONLY: auto_approve
+  SANDBOX: auto_approve
+  # Ejecucion de perfiles de test reconocidos (python -m pytest|unittest) con
+  # entorno saneado. NO es un sandbox de SO; ver docs/security-model.md.
+  TEST_EXECUTION: auto_approve
+  FILE_WRITE: confirm
+  FILE_CREATE: confirm
+  FILE_DELETE: confirm_strict
+  SHELL_SAFE: confirm
+  SHELL_UNSAFE: confirm_strict
+  SHELL_GIT_WRITE: confirm
+  SHELL_BUILD_TOOL: confirm
+
+credential_patterns:
+  - "sk-[A-Za-z0-9_-]{8,}"
+  - "AKIA[0-9A-Z]{8,}"
+  - "ghp_[A-Za-z0-9]{8,}"
+  - "Bearer\\s+[A-Za-z0-9._-]{8,}"
+  - "password\\s*="

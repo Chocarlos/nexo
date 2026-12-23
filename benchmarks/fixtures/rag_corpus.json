@@ -1,0 +1,481 @@
+{
+  "schema_version": 1,
+  "unit": "project relative file",
+  "sets": [
+    {
+      "id": "nexo",
+      "split": "tuning",
+      "root_kind": "repo",
+      "cases": [
+        {
+          "id": "tune-1",
+          "query": "Where is atomic SEARCH REPLACE transaction span matching implemented?",
+          "relevant": [
+            "nexo/multi_edit.py"
+          ]
+        },
+        {
+          "id": "tune-2",
+          "query": "Find where the native loop caps and meters redacted tool observation output",
+          "relevant": [
+            "nexo/turn_tool_loop.py"
+          ]
+        },
+        {
+          "id": "tune-3",
+          "query": "Where does the SQLite execution budget ledger charge concurrent jobs?",
+          "relevant": [
+            "nexo/runtime/budget_ledger.py"
+          ]
+        },
+        {
+          "id": "tune-4",
+          "query": "Find the workspace lock ownership and write fence record store",
+          "relevant": [
+            "nexo/workspace_locks.py"
+          ]
+        },
+        {
+          "id": "tune-5",
+          "query": "Which native Ollama client parses /api/show and tool calls?",
+          "relevant": [
+            "nexo/ollama_client.py"
+          ]
+        },
+        {
+          "id": "tune-6",
+          "query": "Locate the structural and entropy redaction functions for secret persistence",
+          "relevant": [
+            "nexo/redaction.py"
+          ]
+        },
+        {
+          "id": "tune-7",
+          "query": "Where are conversation workspace scope and permission modes persisted?",
+          "relevant": [
+            "nexo/conversation_scope.py"
+          ]
+        },
+        {
+          "id": "tune-8",
+          "query": "Find the durable approval continuation for native tools in hosted actions",
+          "relevant": [
+            "nexo/runtime/native_tool_approval.py"
+          ]
+        },
+        {
+          "id": "tune-9",
+          "query": "Where do we store governed hook registration and execution?",
+          "relevant": [
+            "nexo/hooks.py"
+          ]
+        },
+        {
+          "id": "tune-10",
+          "query": "Locate tests of transaction collision handling when editing related files",
+          "relevant": [
+            "tests/test_harness_edit_search.py"
+          ]
+        }
+      ],
+      "paths": [
+        "nexo/approval_grants.py",
+        "nexo/approval_tokens.py",
+        "nexo/commands/hook_commands.py",
+        "nexo/config.py",
+        "nexo/conversation_scope.py",
+        "nexo/core.py",
+        "nexo/execution_capabilities.py",
+        "nexo/file_mutation.py",
+        "nexo/filesystem_scope.py",
+        "nexo/hook_integrity.py",
+        "nexo/hooks.py",
+        "nexo/llm_providers/ollama_provider.py",
+        "nexo/model_caller.py",
+        "nexo/models.py",
+        "nexo/multi_edit.py",
+        "nexo/ollama_client.py",
+        "nexo/ollama_execution.py",
+        "nexo/patch_restore.py",
+        "nexo/patcher.py",
+        "nexo/project_context.py",
+        "nexo/project_instructions.py",
+        "nexo/prompt_cache.py",
+        "nexo/prompting.py",
+        "nexo/redaction.py",
+        "nexo/retrieval.py",
+        "nexo/risk_policy.py",
+        "nexo/runtime/budget_ledger.py",
+        "nexo/runtime/execution.py",
+        "nexo/runtime/execution_approvals.py",
+        "nexo/runtime/execution_reconcile.py",
+        "nexo/runtime/lifecycle.py",
+        "nexo/runtime/native_tool_approval.py",
+        "nexo/runtime/native_tool_continuation.py",
+        "nexo/safety_monitor.py",
+        "nexo/tool_observation_hints.py",
+        "nexo/tool_schemas.py",
+        "nexo/tools.py",
+        "nexo/turn_observations.py",
+        "nexo/turn_todos.py",
+        "nexo/turn_tool_loop.py",
+        "nexo/turn_tools_seam.py",
+        "nexo/workspace_diff.py",
+        "nexo/workspace_locks.py",
+        "tests/test_file_mutation_workspace_fences.py",
+        "tests/test_harness_edit_search.py",
+        "tests/test_harness_observation_ctx.py",
+        "tests/test_hooks_governed.py",
+        "tests/test_native_tool_ask_approval.py",
+        "tests/test_ollama_client.py",
+        "tests/test_redaction.py",
+        "tests/test_turn_tool_loop.py"
+      ]
+    },
+    {
+      "id": "metering-toolkit",
+      "split": "holdout",
+      "root_kind": "fixture",
+      "files": {
+        "metering/calibration.py": "\"\"\"Apply sensor calibration offsets and multiplicative gain before readings enter the stream.\"\"\"\n\ndef calibrate(raw: float, offset: float, gain: float) -> float:\n    return (raw - offset) * gain\n",
+        "metering/aggregation.py": "\"\"\"Aggregate telemetry into time windows. A watermark closes a bucket and late readings move to the next window.\"\"\"\n\ndef closed_bucket(bucket_end: int, watermark: int) -> bool:\n    return watermark >= bucket_end\n",
+        "metering/deduplication.py": "\"\"\"Deduplicate retransmitted readings by meter ID and monotonic packet sequence. A duplicate carries no additional consumption.\"\"\"\n\ndef packet_identity(meter: str, sequence: int) -> tuple[str, int]:\n    return meter, sequence\n",
+        "metering/reading_validation.py": "\"\"\"Validate readings before ingestion. Reject non-finite values, negative readings, and timestamps beyond the clock-skew tolerance.\"\"\"\n\nimport math\n\ndef is_reading_valid(value: float, timestamp: int, now: int, tolerance: int) -> bool:\n    return math.isfinite(value) and value >= 0 and timestamp <= now + tolerance\n",
+        "metering/firmware_inventory.py": "\"\"\"Track installed station firmware and hardware revisions. A compatibility check compares the device revision against the rollout minimum.\"\"\"\n\ndef compatible(revision: int, minimum_firmware_revision: int) -> bool:\n    return revision >= minimum_firmware_revision\n",
+        "metering/reader_gateway.py": "\"\"\"Read frames from a meter gateway. Frames queued while offline are replayed using their original sequence number.\"\"\"\n\nfrom metering.deduplication import packet_identity\n\ndef replay_key(device: str, stored_sequence: int) -> tuple[str, int]:\n    return packet_identity(device, stored_sequence)\n",
+        "billing/tariffs.py": "\"\"\"Choose a time-of-use tariff based on the regional peak hour schedule. Distinguish peak and overnight rates when computing consumption charges.\"\"\"\n\ndef choose_tariff(hour: int, peak_start: int, peak_end: int, peak_rate: int, night_rate: int) -> int:\n    return peak_rate if peak_start <= hour < peak_end else night_rate\n",
+        "billing/invoice_rounding.py": "\"\"\"Round invoice money to minor units exactly once. Decimal half-even rounding is used to avoid accumulating fractional cent errors.\"\"\"\n\nfrom decimal import Decimal, ROUND_HALF_EVEN\n\ndef invoice_cents(amount: Decimal) -> int:\n    return int((amount * 100).quantize(Decimal(1), rounding=ROUND_HALF_EVEN))\n",
+        "billing/credit_notes.py": "\"\"\"Generate a credit note for a reversed consumption charge. Credit notes reference their original invoice and negate the previous amount.\"\"\"\n\ndef credit_amount(original_cents: int) -> int:\n    return -abs(original_cents)\n",
+        "billing/tax_policy.py": "\"\"\"Tax policy determines region-specific sales tax exemptions and computes the tax portion of an invoice.\"\"\"\n\ndef sales_tax(net: int, rate_basis_points: int, exempt: bool) -> int:\n    return 0 if exempt else (net * rate_basis_points) // 10000\n",
+        "billing/billing_audit.py": "\"\"\"Record tamper-evident invoice audit receipts keyed to a charge, finance period and digest. The audit closes the billing trace.\"\"\"\n\nimport hashlib\n\ndef receipt_digest(invoice_id: str, period: str) -> str:\n    return hashlib.sha256(f'{invoice_id}:{period}'.encode()).hexdigest()\n",
+        "billing/account_closure.py": "\"\"\"Account closure computes whether a customer account may be archived. An outstanding balance or open dispute blocks termination.\"\"\"\n\ndef can_archive(balance_cents: int, open_dispute: bool) -> bool:\n    return balance_cents == 0 and not open_dispute\n",
+        "operations/retry_policy.py": "\"\"\"Retry transient queue failures with capped exponential backoff. Permanent errors do not retry.\"\"\"\n\ndef retry_delay(attempt: int, ceiling: int, transient: bool) -> int | None:\n    return min(2 ** max(0, attempt), ceiling) if transient else None\n",
+        "operations/checkpoint_store.py": "\"\"\"Checkpoint a worker's last committed queue offset. On restart restore the checkpoint and skip records before it.\"\"\"\n\ndef next_offset(checkpoint: int | None) -> int:\n    return 0 if checkpoint is None else checkpoint + 1\n",
+        "operations/cancellation.py": "\"\"\"Cancel a running worker only before commit. A latched cancellation stops mutation while preserving completed work.\"\"\"\n\ndef should_abort(cancel_requested: bool, commit_started: bool) -> bool:\n    return cancel_requested and not commit_started\n",
+        "operations/queue_leases.py": "\"\"\"Check ownership leases for queue workers. A lease fences a job by generation and expiration timestamp.\"\"\"\n\ndef valid_fence(generation: int, expected: int, expires: int, now: int) -> bool:\n    return generation == expected and expires > now\n",
+        "operations/station_health.py": "\"\"\"Identify stale station heartbeats by age. A station is healthy only while its last observation falls inside the heartbeat interval.\"\"\"\n\ndef station_ready(last_seen: int, now: int, interval: int) -> bool:\n    return 0 <= now - last_seen <= interval\n",
+        "operations/export_jobs.py": "\"\"\"Produce a paged reconciliation export. A worker must hold a valid lease, resume from a committed checkpoint, and honor cancellation before collecting a batch.\"\"\"\n\nfrom operations.queue_leases import valid_fence\nfrom operations.checkpoint_store import next_offset\nfrom operations.cancellation import should_abort\n\ndef batch_cursor(checkpoint: int | None, stopped: bool) -> int | None:\n    return None if should_abort(stopped, False) else next_offset(checkpoint)\n"
+      },
+      "cases": [
+        {
+          "id": "meter-1-1",
+          "query": "Where do we subtract hardware drift and apply gain to sensor measurements?",
+          "relevant": [
+            "metering/calibration.py"
+          ]
+        },
+        {
+          "id": "meter-1-2",
+          "query": "Find the algorithm for adjusting a raw meter value with a calibration offset.",
+          "relevant": [
+            "metering/calibration.py"
+          ]
+        },
+        {
+          "id": "meter-2-1",
+          "query": "Which component closes aggregation buckets after an event-time watermark?",
+          "relevant": [
+            "metering/aggregation.py"
+          ]
+        },
+        {
+          "id": "meter-2-2",
+          "query": "How do we tell whether a sensor reading time window has finished?",
+          "relevant": [
+            "metering/aggregation.py"
+          ]
+        },
+        {
+          "id": "meter-3-1",
+          "query": "Where do we prevent retry packets from double counting meter consumption?",
+          "relevant": [
+            "metering/deduplication.py"
+          ]
+        },
+        {
+          "id": "meter-3-2",
+          "query": "Find the duplicate packet identity based on the meter and sequence number.",
+          "relevant": [
+            "metering/deduplication.py"
+          ]
+        },
+        {
+          "id": "meter-4-1",
+          "query": "Find validation for a NaN reading or a timestamp in the future.",
+          "relevant": [
+            "metering/reading_validation.py"
+          ]
+        },
+        {
+          "id": "meter-4-2",
+          "query": "Which input guard rejects negative measurement values and clock skew?",
+          "relevant": [
+            "metering/reading_validation.py"
+          ]
+        },
+        {
+          "id": "meter-5-1",
+          "query": "Where is hardware compatibility for a firmware rollout checked?",
+          "relevant": [
+            "metering/firmware_inventory.py"
+          ]
+        },
+        {
+          "id": "meter-5-2",
+          "query": "Find the inventory comparison for minimum eligible station firmware revision.",
+          "relevant": [
+            "metering/firmware_inventory.py"
+          ]
+        },
+        {
+          "id": "meter-6-1",
+          "query": "Which gateway restores the original sequence for a buffered offline frame?",
+          "relevant": [
+            "metering/reader_gateway.py"
+          ]
+        },
+        {
+          "id": "meter-6-2",
+          "query": "Find the device-side offline replay queue entry point for telemetry frames.",
+          "relevant": [
+            "metering/reader_gateway.py"
+          ]
+        },
+        {
+          "id": "meter-7-1",
+          "query": "Which module picks the peak electricity price instead of the overnight rate?",
+          "relevant": [
+            "billing/tariffs.py"
+          ]
+        },
+        {
+          "id": "meter-7-2",
+          "query": "Where does the regional time-of-use tariff map hours to costs?",
+          "relevant": [
+            "billing/tariffs.py"
+          ]
+        },
+        {
+          "id": "meter-8-1",
+          "query": "Find arithmetic that rounds fractional cents in an invoice using half-even.",
+          "relevant": [
+            "billing/invoice_rounding.py"
+          ]
+        },
+        {
+          "id": "meter-8-2",
+          "query": "Where do we convert Decimal billing amounts to integer minor units?",
+          "relevant": [
+            "billing/invoice_rounding.py"
+          ]
+        },
+        {
+          "id": "meter-9-1",
+          "query": "Where do we issue a negative credit when a billed consumption is reversed?",
+          "relevant": [
+            "billing/credit_notes.py"
+          ]
+        },
+        {
+          "id": "meter-9-2",
+          "query": "Find the code that calculates the amount of a credit note for an original invoice.",
+          "relevant": [
+            "billing/credit_notes.py"
+          ]
+        },
+        {
+          "id": "meter-10-1",
+          "query": "Which module handles a tax exempt customer and regional sales tax?",
+          "relevant": [
+            "billing/tax_policy.py"
+          ]
+        },
+        {
+          "id": "meter-10-2",
+          "query": "Find where basis points are applied to the net taxable invoice charge.",
+          "relevant": [
+            "billing/tax_policy.py"
+          ]
+        },
+        {
+          "id": "meter-11-1",
+          "query": "Where is the digest for an invoice audit receipt created?",
+          "relevant": [
+            "billing/billing_audit.py"
+          ]
+        },
+        {
+          "id": "meter-11-2",
+          "query": "Find the tamper-evident record used to reconcile a billing period.",
+          "relevant": [
+            "billing/billing_audit.py"
+          ]
+        },
+        {
+          "id": "meter-12-1",
+          "query": "Where do outstanding balances prevent closing a customer account?",
+          "relevant": [
+            "billing/account_closure.py"
+          ]
+        },
+        {
+          "id": "meter-12-2",
+          "query": "Find the rule that blocks account archival while a dispute is open.",
+          "relevant": [
+            "billing/account_closure.py"
+          ]
+        },
+        {
+          "id": "meter-13-1",
+          "query": "Find the capped exponential backoff calculation for transient queue failures.",
+          "relevant": [
+            "operations/retry_policy.py"
+          ]
+        },
+        {
+          "id": "meter-13-2",
+          "query": "Which worker policy refuses to retry permanent errors?",
+          "relevant": [
+            "operations/retry_policy.py"
+          ]
+        },
+        {
+          "id": "meter-14-1",
+          "query": "Which code restores a queue cursor from the last committed checkpoint after restart?",
+          "relevant": [
+            "operations/checkpoint_store.py"
+          ]
+        },
+        {
+          "id": "meter-14-2",
+          "query": "Find the next offset calculation used to resume a partially exported batch.",
+          "relevant": [
+            "operations/checkpoint_store.py"
+          ]
+        },
+        {
+          "id": "meter-15-1",
+          "query": "Where does the worker stop before commit if cancellation was latched?",
+          "relevant": [
+            "operations/cancellation.py"
+          ]
+        },
+        {
+          "id": "meter-15-2",
+          "query": "Find the cancellation condition that preserves work after the commit boundary.",
+          "relevant": [
+            "operations/cancellation.py"
+          ]
+        },
+        {
+          "id": "meter-16-1",
+          "query": "Which component verifies lease generation before the queue worker can claim ownership?",
+          "relevant": [
+            "operations/queue_leases.py"
+          ]
+        },
+        {
+          "id": "meter-16-2",
+          "query": "Where is an expired job ownership fence rejected?",
+          "relevant": [
+            "operations/queue_leases.py"
+          ]
+        },
+        {
+          "id": "meter-17-1",
+          "query": "Where does a stale station heartbeat make the device unavailable?",
+          "relevant": [
+            "operations/station_health.py"
+          ]
+        },
+        {
+          "id": "meter-17-2",
+          "query": "Find the health check interval for a station that has not reported recently.",
+          "relevant": [
+            "operations/station_health.py"
+          ]
+        },
+        {
+          "id": "meter-18-1",
+          "query": "What job owns paged reconciliation export batches?",
+          "relevant": [
+            "operations/export_jobs.py"
+          ]
+        },
+        {
+          "id": "meter-18-2",
+          "query": "Find the export worker that resumes its batch cursor and honors cancellation.",
+          "relevant": [
+            "operations/export_jobs.py"
+          ]
+        },
+        {
+          "id": "billing-chain",
+          "query": "Which files calculate peak-rate charges, round cents, apply sales tax, reverse prior charges and produce the audit receipt for a monthly invoice?",
+          "relevant": [
+            "billing/tariffs.py",
+            "billing/invoice_rounding.py",
+            "billing/credit_notes.py",
+            "billing/tax_policy.py",
+            "billing/billing_audit.py"
+          ]
+        },
+        {
+          "id": "invoice-dispute",
+          "query": "Start with a consumption tariff and trace rounding, tax-exemption, credit-note refunds and finance-period audit data.",
+          "relevant": [
+            "billing/tariffs.py",
+            "billing/invoice_rounding.py",
+            "billing/credit_notes.py",
+            "billing/tax_policy.py",
+            "billing/billing_audit.py"
+          ]
+        },
+        {
+          "id": "account-reconciliation",
+          "query": "Locate billing rounding, credits for reversals, exemptions, receipt digests and account closure checks for financial reconciliation.",
+          "relevant": [
+            "billing/invoice_rounding.py",
+            "billing/credit_notes.py",
+            "billing/tax_policy.py",
+            "billing/billing_audit.py",
+            "billing/account_closure.py"
+          ]
+        },
+        {
+          "id": "queue-safety",
+          "query": "Which modules cover safe worker restart, retry backoff, pre-commit cancellation, ownership fencing and paged export processing?",
+          "relevant": [
+            "operations/retry_policy.py",
+            "operations/checkpoint_store.py",
+            "operations/cancellation.py",
+            "operations/queue_leases.py",
+            "operations/export_jobs.py"
+          ]
+        },
+        {
+          "id": "operations-recovery",
+          "query": "Trace restart offsets, expiring worker leases, cancellation before commit, transient failures and the reconciliation export job.",
+          "relevant": [
+            "operations/retry_policy.py",
+            "operations/checkpoint_store.py",
+            "operations/cancellation.py",
+            "operations/queue_leases.py",
+            "operations/export_jobs.py"
+          ]
+        },
+        {
+          "id": "meter-ingestion",
+          "query": "Find hardware calibration, watermark aggregation, duplicate frame defenses, measurement validation and offline gateway replay.",
+          "relevant": [
+            "metering/calibration.py",
+            "metering/aggregation.py",
+            "metering/deduplication.py",
+            "metering/reading_validation.py",
+            "metering/reader_gateway.py"
+          ]
+        }
+      ]
+    }
+  ]
+}

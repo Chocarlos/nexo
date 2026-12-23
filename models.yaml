@@ -1,0 +1,66 @@
+model_selection:
+  mode: auto
+  default_backend: local_default
+  allow_runtime_switching: true
+  fallback_order:
+    - local_fast
+    - local_default
+    - local_cpp
+    - cloud_fallback
+
+local_default:
+  provider: ollama
+  model: deepseek-coder-v2:16b
+  enabled: true
+  max_context_tokens: 8192
+  reserved_reasoning_tokens: 4000
+  max_output_tokens: 4000
+  prompt_profile: standard
+  prefer_cloud_for_tasks:
+    - consulta_larga
+    - analisis_estructural
+
+local_fast:
+  provider: ollama
+  model: llama3:latest
+  enabled: true
+  max_context_tokens: 4096
+  reserved_reasoning_tokens: 1200
+  max_output_tokens: 1200
+  prompt_profile: terse
+  prefer_cloud_for_tasks:
+    - consulta_larga
+    - analisis_estructural
+
+local_cpp:
+  provider: llamacpp
+  model: qwen2.5-coder-14b-instruct-q5_k_m.gguf
+  enabled: false
+  base_url: http://127.0.0.1:8080
+  max_context_tokens: 8192
+  reserved_reasoning_tokens: 3000
+  max_output_tokens: 3000
+  prompt_profile: standard
+  performance_profile: balanced
+  advanced:
+    temperature: 0.15
+    top_p: 0.9
+    top_k: 40
+    repeat_penalty: 1.08
+    seed: -1
+    threads: auto
+    batch_size: auto
+    gpu_layers: auto
+
+cloud_fallback:
+  provider: openai_compatible
+  model: gpt-4.1-mini
+  enabled: true
+  max_context_tokens: 128000
+  reserved_reasoning_tokens: 25000
+  max_output_tokens: 8000
+  prompt_profile: structured
+  supports_prompt_caching: false
+  prompt_cache_header: X-Prompt-Cache-Key
+  base_url: https://api.openai.com/v1
+  api_key_env: OPENAI_API_KEY

@@ -1,0 +1,8 @@
+# Alias historico del extra semantico. Se mantiene por compatibilidad.
+# El listado canonico (con rango de version unificado) vive en requirements-semantic.txt.
+-r requirements-semantic.txt
+
+# Graph layer (opcional). Si networkx no esta instalado, el grafo cae a
+# DictGraphBackend (fallback offline) y lo reporta en /doctor. NUNCA va a
+# requirements.txt: es una dependencia opcional con degradacion con gracia.
+networkx>=3.0,<4.0.0

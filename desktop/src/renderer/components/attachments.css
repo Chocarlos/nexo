@@ -1,0 +1,97 @@
+.attachment-list {
+  flex: 0 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-height: 14rem;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.attachment-card {
+  box-sizing: border-box;
+  display: grid;
+  min-width: min(18rem, 100%);
+  max-width: 28rem;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  gap: 0.625rem;
+  align-items: center;
+  padding: 0.5rem;
+}
+
+.attachment-card__thumbnail,
+.attachment-card__document {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--s2);
+}
+
+.attachment-card__document { display: grid; place-items: center; color: var(--tx2); font-size: 0.625rem; font-weight: 700; }
+.attachment-card__content { min-width: 0; display: grid; justify-items: start; gap: 0.25rem; }
+.attachment-card__name { overflow: hidden; max-width: 100%; color: var(--tx); font-size: 0.8125rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.attachment-card__actions { display: flex; align-items: center; justify-content: flex-end; gap: 0.125rem; }
+.attachment-list__overflow { flex-basis: 100%; padding: 0.25rem 0.5rem; }
+.attachment-extraction { display: grid; gap: 0.75rem; min-width: 0; padding: 1rem; }
+.attachment-extraction__header { display: grid; gap: 0.375rem; }
+.attachment-extraction__heading { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+.attachment-extraction__heading h3 { margin: 0; font-size: 0.9375rem; }
+.attachment-extraction__text { max-height: 24rem; overflow: auto; margin: 0; padding: 0.75rem; border: 1px solid var(--line); border-radius: 8px; background: var(--s2); color: var(--tx); font: 0.8125rem/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.attachment-extraction__warnings { margin: 0; padding-inline-start: 1.25rem; color: var(--tx2); font-size: 0.75rem; }
+
+/* Operaciones de adjuntos en curso (subida, extraccion) dentro del compositor. */
+.attachment-operations {
+  max-width: 53.75rem;
+  max-height: min(20rem, 38dvh);
+  margin: 0 auto 0.5rem;
+  padding: 0;
+  display: grid;
+  gap: 0.375rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 0.375rem;
+  scrollbar-gutter: stable;
+  list-style: none;
+}
+.attachment-operations:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.attachment-operation {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1fr) minmax(7rem, auto) minmax(5rem, 10rem) auto auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--s1);
+  font-size: var(--fxs);
+}
+.attachment-operation__item,
+.attachment-operation__status { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.attachment-operation__status,
+.attachment-operation output { color: var(--tx3); }
+.attachment-operation progress { width: 100%; accent-color: var(--acc); }
+
+@media (max-width: 760px) {
+  .attachment-card { max-width: 100%; }
+  .attachment-operation { grid-template-columns: minmax(0, 1fr) auto; }
+  .attachment-operations { max-height: min(14rem, 32dvh); }
+  .attachment-operation progress { grid-column: 1 / -1; }
+}
+
+@media (max-width: 520px) {
+  .attachment-card { grid-template-columns: 2rem minmax(0, 1fr); min-width: min(15rem, 100%); }
+  .attachment-card__thumbnail, .attachment-card__document { width: 2rem; height: 2rem; }
+  .attachment-card__actions { grid-column: 2; justify-content: flex-start; flex-wrap: wrap; }
+}
+
+.attachment-extraction__editor { display: grid; gap: 0.5rem; min-width: 0; }
+.attachment-extraction__textarea { width: 100%; min-height: 10rem; resize: vertical; font-family: var(--mono, ui-monospace, monospace); font-size: 0.8125rem; line-height: 1.5; }
+.attachment-extraction__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.attachment-extraction__notice { min-height: 0; font-size: 0.8125rem; color: var(--tx2); }
+.attachment-extraction__notice:empty { display: none; }
+.attachment-extraction__notice.error { color: var(--bad); }
+.attachment-extraction .meta.bad { color: var(--bad); }

@@ -1,0 +1,16 @@
+/* Pestaña «Terminal» del panel derecho. Solo tokens de theme.css. */
+
+.tl { list-style: none; margin: 0; padding: 10px 12px 16px; display: flex; flex-direction: column; gap: 10px; }
+.tl-item { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--main); overflow: hidden; }
+.tl-bad { border-color: color-mix(in srgb, var(--bad) 40%, var(--line)); }
+.tl-head { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); background: var(--s1); min-width: 0; }
+.tl-prompt { color: var(--acc); font-size: 12px; flex: none; }
+.tl-cmd { flex: 1; min-width: 0; font-size: 12px; color: var(--tx); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tl-head .pill { flex: none; }
+.tl-head .meta { flex: none; }
+.tl-out { margin: 0; padding: 8px 10px; max-height: 260px; overflow: auto; font-size: 12px; line-height: 1.55; color: var(--tx2); white-space: pre-wrap; word-break: break-word; }
+
+.tl-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 40px 24px; text-align: center; }
+.tl-empty-ic { width: 40px; height: 40px; border-radius: 12px; background: var(--s2); color: var(--tx3); display: flex; align-items: center; justify-content: center; margin-bottom: 4px; }
+.tl-empty-t { font-size: var(--fsm); font-weight: 600; color: var(--tx); }
+.tl-empty .meta { max-width: 280px; }

@@ -1,0 +1,17 @@
+Nexo public product
+Copyright (c) 2026 Nexo contributors
+
+SPDX-License-Identifier: MIT OR Apache-2.0
+
+The Nexo runtime, Nexo Desktop and accompanying public product sources and
+documentation are available, at your option, under either of these licenses:
+
+* MIT: see LICENSE-MIT.
+* Apache License, Version 2.0: see LICENSE-APACHE.
+
+This grant covers the public product and its distributed artifacts. Private
+operational and commercial material excluded from the public product is outside
+this grant. The source export is defined by release/public-manifest.txt.
+
+Third-party components retain their own copyright notices and licenses. This
+choice does not replace the license terms of those components.

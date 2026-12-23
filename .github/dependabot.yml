@@ -1,0 +1,20 @@
+# Dependabot version updates para el repo privado (informe #25 item 3.5,
+# plan item 8: "valorar Dependabot ya en el repo privado en lugar de esperar a
+# la Ola 7"). Semanal, solo avisa por PR; no toca locks por si solo.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+  - package-ecosystem: npm
+    directory: "/desktop"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5

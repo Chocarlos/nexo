@@ -1,0 +1,62 @@
+name: CodeQL
+on:
+  push:
+    branches: [main, pruebas]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+      packages: read
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, javascript-typescript]
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+      - uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        with:
+          output: .test_tmp/codeql-results
+          upload: ${{ vars.CODEQL_UPLOAD_SARIF == 'true' && 'always' || 'never' }}
+      - name: Verify CodeQL SARIF output (${{ matrix.language }})
+        run: |
+          python3 - <<'PY'
+          import json
+          import pathlib
+          import sys
+
+          sarifs = sorted(pathlib.Path(".test_tmp/codeql-results").rglob("*.sarif"))
+          assert sarifs, "No se genero ningun archivo SARIF de CodeQL"
+          errors = []
+          total = 0
+          for path in sarifs:
+              data = json.loads(path.read_text(encoding="utf-8"))
+              for run in data.get("runs", ()):
+                  for res in run.get("results", ()):
+                      total += 1
+                      if res.get("level") == "error":
+                          errors.append(f"{path.name}: {res.get('ruleId')}")
+          print(f"CodeQL SARIF ({len(sarifs)} files): total_results={total}, errors={len(errors)}")
+          if errors:
+              print("\n".join(errors[:20]), file=sys.stderr)
+              sys.exit(1)
+          PY
+      - name: Upload CodeQL SARIF artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: codeql-sarif-${{ matrix.language }}
+          path: .test_tmp/codeql-results/**/*.sarif
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,669 @@
+{
+  "diagnostics": [
+    {
+      "file": "nexo/ask_user.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/ask_user.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | list[_T@list]\" cannot be assigned to parameter \"iterable\" of type \"Iterable[_T@list]\" in function \"__init__\""
+    },
+    {
+      "file": "nexo/autonomy.py",
+      "rule": "reportOptionalMemberAccess",
+      "message": "\"list_jobs\" is not a known attribute of \"None\""
+    },
+    {
+      "file": "nexo/autonomy.py",
+      "rule": "reportOptionalMemberAccess",
+      "message": "\"get_job\" is not a known attribute of \"None\""
+    },
+    {
+      "file": "nexo/autonomy.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/autonomy.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/autonomy.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/autonomy.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/autonomy.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/autonomy.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/autonomy.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/autonomy.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/autonomy.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | float\" cannot be assigned to parameter \"x\" of type \"ConvertibleToFloat\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/autonomy.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | float\" cannot be assigned to parameter \"x\" of type \"ConvertibleToFloat\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/credentials.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | Literal[0]\" cannot be assigned to parameter \"x\" of type \"ConvertibleToInt\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/credentials.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | Literal[0]\" cannot be assigned to parameter \"x\" of type \"ConvertibleToInt\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/credentials.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "\"fchmod\" is not a known attribute of module \"os\""
+    },
+    {
+      "file": "nexo/dashboard.py",
+      "rule": "reportIndexIssue",
+      "message": "\"__getitem__\" method not defined on type \"object\""
+    },
+    {
+      "file": "nexo/doctor.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"execute\" for class \"object\""
+    },
+    {
+      "file": "nexo/doctor.py",
+      "rule": "reportOptionalMemberAccess",
+      "message": "\"execute\" is not a known attribute of \"None\""
+    },
+    {
+      "file": "nexo/doctor.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | Literal[0]\" cannot be assigned to parameter \"x\" of type \"ConvertibleToInt\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/doctor.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | Literal[0]\" cannot be assigned to parameter \"x\" of type \"ConvertibleToInt\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/doctor.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | Literal[0]\" cannot be assigned to parameter \"x\" of type \"ConvertibleToInt\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/doctor.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | Literal[0]\" cannot be assigned to parameter \"x\" of type \"ConvertibleToInt\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/doctor.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | Literal[0]\" cannot be assigned to parameter \"x\" of type \"ConvertibleToInt\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/doctor.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | Literal[0]\" cannot be assigned to parameter \"x\" of type \"ConvertibleToInt\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/doctor.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"raise_for_status\" for class \"object\""
+    },
+    {
+      "file": "nexo/doctor.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"raise_for_status\" for class \"object\""
+    },
+    {
+      "file": "nexo/doctor.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"json\" for class \"object\""
+    },
+    {
+      "file": "nexo/doctor.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/doctor.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/embeddings.py",
+      "rule": "reportCallIssue",
+      "message": "Object of type \"object\" is not callable"
+    },
+    {
+      "file": "nexo/graphrag.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/graphrag.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/graphrag.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/graphrag.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"export_subgraph\" for class \"object\""
+    },
+    {
+      "file": "nexo/http_contracts.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"to_dict\" for class \"object\""
+    },
+    {
+      "file": "nexo/http_contracts.py",
+      "rule": "reportReturnType",
+      "message": "Type \"object\" is not assignable to return type \"dict[str, object]\""
+    },
+    {
+      "file": "nexo/http_server.py",
+      "rule": "reportIncompatibleVariableOverride",
+      "message": "\"timeout\" overrides symbol of same name in class \"StreamRequestHandler\""
+    },
+    {
+      "file": "nexo/http_server.py",
+      "rule": "reportIncompatibleVariableOverride",
+      "message": "Instance variable \"timeout\" overrides class variable of same name in class \"StreamRequestHandler\""
+    },
+    {
+      "file": "nexo/http_server.py",
+      "rule": "reportIncompatibleMethodOverride",
+      "message": "Method \"log_message\" overrides class \"BaseHTTPRequestHandler\" in an incompatible manner"
+    },
+    {
+      "file": "nexo/job_evaluator.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object\" cannot be assigned to parameter \"x\" of type \"ConvertibleToFloat\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/job_memory.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/job_memory.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/job_memory.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/job_memory.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/job_memory.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/job_memory.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/job_memory.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/job_memory.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/job_memory.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/learning.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"items\" for class \"object\""
+    },
+    {
+      "file": "nexo/learning.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/learning_runtime.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"to_dict\" for class \"dict[str, object]\""
+    },
+    {
+      "file": "nexo/learning_runtime.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"pattern_lines\" for class \"dict[str, object]\""
+    },
+    {
+      "file": "nexo/learning_runtime.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"pattern_lines\" for class \"dict[str, object]\""
+    },
+    {
+      "file": "nexo/learning_runtime.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/learning_runtime.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"get\" for class \"object\""
+    },
+    {
+      "file": "nexo/mcp_server.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | dict[Unknown, Unknown] | None\" cannot be assigned to parameter \"params\" of type \"dict[str, object]\" in function \"_initialize\""
+    },
+    {
+      "file": "nexo/mcp_server.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | dict[Unknown, Unknown] | None\" cannot be assigned to parameter \"params\" of type \"dict[str, object]\" in function \"_tools_call\""
+    },
+    {
+      "file": "nexo/mcp_server.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | dict[Unknown, Unknown] | None\" cannot be assigned to parameter \"params\" of type \"dict[str, object]\" in function \"_resources_read\""
+    },
+    {
+      "file": "nexo/mcp_server.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | dict[Unknown, Unknown] | None\" cannot be assigned to parameter \"params\" of type \"dict[str, object]\" in function \"_prompts_get\""
+    },
+    {
+      "file": "nexo/meta_reflector.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/meta_reflector.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/meta_reflector.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/meta_reflector.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/meta_reflector.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/meta_reflector.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/meta_reflector.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object\" cannot be assigned to parameter \"iterable\" of type \"Iterable[_T@list]\" in function \"__init__\""
+    },
+    {
+      "file": "nexo/model_config_manager.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | dict[str, object]\" cannot be assigned to parameter \"base\" of type \"dict[str, object]\" in function \"_deep_merge_dicts\""
+    },
+    {
+      "file": "nexo/model_config_manager.py",
+      "rule": "reportReturnType",
+      "message": "Type \"dict[str, dict[str, object]]\" is not assignable to return type \"dict[str, object] | tuple[str] | None\""
+    },
+    {
+      "file": "nexo/model_config_manager.py",
+      "rule": "reportIndexIssue",
+      "message": "\"__setitem__\" method not defined on type \"object\""
+    },
+    {
+      "file": "nexo/model_selection.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"provider\" for class \"object\""
+    },
+    {
+      "file": "nexo/model_selection.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"provider\" for class \"object\""
+    },
+    {
+      "file": "nexo/model_selection.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"provider\" for class \"object\""
+    },
+    {
+      "file": "nexo/model_selection.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"provider\" for class \"object\""
+    },
+    {
+      "file": "nexo/model_selection.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"model\" for class \"object\""
+    },
+    {
+      "file": "nexo/model_selection.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"performance_profile\" for class \"object\""
+    },
+    {
+      "file": "nexo/model_selection.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"max_context_tokens\" for class \"object\""
+    },
+    {
+      "file": "nexo/models.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"dict[str, dict[str, object]]\" cannot be assigned to parameter \"data\" of type \"dict[str, object] | None\" in function \"from_payload\""
+    },
+    {
+      "file": "nexo/models.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object\" cannot be assigned to parameter \"x\" of type \"ConvertibleToInt\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/models.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object\" cannot be assigned to parameter \"x\" of type \"ConvertibleToInt\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/objective_evaluator.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"Never\" is not iterable"
+    },
+    {
+      "file": "nexo/objective_evaluator.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object\" cannot be assigned to parameter \"x\" of type \"ConvertibleToFloat\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/operational_memory.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/operational_memory.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/operational_memory.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/operational_memory.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/operational_memory.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/operational_memory.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | dict[str, object]\" cannot be assigned to parameter \"payload\" of type \"dict[str, object]\" in function \"from_dict\""
+    },
+    {
+      "file": "nexo/operational_memory.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object\" cannot be assigned to parameter \"x\" of type \"ConvertibleToFloat\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/patch_record.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/patch_record.py",
+      "rule": "reportCallIssue",
+      "message": "No overloads for \"__init__\" match the provided arguments"
+    },
+    {
+      "file": "nexo/patch_record.py",
+      "rule": "reportCallIssue",
+      "message": "No overloads for \"__init__\" match the provided arguments"
+    },
+    {
+      "file": "nexo/patch_record.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"dict[bytes, bytes]\" cannot be assigned to parameter \"pre_patch_hash\" of type \"dict[str, str]\" in function \"__init__\""
+    },
+    {
+      "file": "nexo/patch_record.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | dict[list[bytes], _VT@dict]\" cannot be assigned to parameter \"iterable\" of type \"Iterable[list[bytes]]\" in function \"__init__\""
+    },
+    {
+      "file": "nexo/patch_record.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | dict[list[bytes], _VT@dict]\" cannot be assigned to parameter \"iterable\" of type \"Iterable[list[bytes]]\" in function \"__init__\""
+    },
+    {
+      "file": "nexo/patch_record.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"dict[bytes, bytes]\" cannot be assigned to parameter \"post_patch_hash\" of type \"dict[str, str]\" in function \"__init__\""
+    },
+    {
+      "file": "nexo/patch_record.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | Literal[1]\" cannot be assigned to parameter \"x\" of type \"ConvertibleToInt\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/patch_record.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | Literal[1]\" cannot be assigned to parameter \"x\" of type \"ConvertibleToInt\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/reporting.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/reporting.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/reporting.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/reporting.py",
+      "rule": "reportReturnType",
+      "message": "Type \"list[object]\" is not assignable to return type \"list[dict[str, object]]\""
+    },
+    {
+      "file": "nexo/runtime/execution.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"Any | None\" cannot be assigned to parameter \"x\" of type \"ConvertibleToInt\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/runtime/execution.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"Any | None\" cannot be assigned to parameter \"x\" of type \"ConvertibleToInt\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/runtime/execution.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"Any | None\" cannot be assigned to parameter \"x\" of type \"ConvertibleToInt\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/runtime/execution.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"Any | None\" cannot be assigned to parameter \"x\" of type \"ConvertibleToInt\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/runtime/product_state.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | Literal[0]\" cannot be assigned to parameter \"x\" of type \"ConvertibleToInt\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/runtime/product_state.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | Literal[0]\" cannot be assigned to parameter \"x\" of type \"ConvertibleToInt\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/runtime/reporting.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/runtime/reporting.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/runtime/reporting.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/runtime/reporting.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/runtime/reporting.py",
+      "rule": "reportGeneralTypeIssues",
+      "message": "\"object\" is not iterable"
+    },
+    {
+      "file": "nexo/runtime/reporting.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | Literal[0]\" cannot be assigned to parameter \"x\" of type \"ConvertibleToInt\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/runtime/reporting.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | Literal[0]\" cannot be assigned to parameter \"x\" of type \"ConvertibleToInt\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/runtime/reporting.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | float\" cannot be assigned to parameter \"x\" of type \"ConvertibleToFloat\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/runtime/reporting.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | float\" cannot be assigned to parameter \"x\" of type \"ConvertibleToFloat\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/structured_outputs.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot assign to attribute \"project_context\" for class \"RepoPatcher\""
+    },
+    {
+      "file": "nexo/structured_outputs.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot assign to attribute \"risk_policy\" for class \"RepoPatcher\""
+    },
+    {
+      "file": "nexo/structured_outputs.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | Literal[0]\" cannot be assigned to parameter \"x\" of type \"ConvertibleToInt\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/structured_outputs.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | Literal[0]\" cannot be assigned to parameter \"x\" of type \"ConvertibleToInt\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/system_card.py",
+      "rule": "reportAttributeAccessIssue",
+      "message": "Cannot access attribute \"get\" for class \"object\""
+    },
+    {
+      "file": "nexo/system_card.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | float\" cannot be assigned to parameter \"x\" of type \"ConvertibleToFloat\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/system_card.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | float\" cannot be assigned to parameter \"x\" of type \"ConvertibleToFloat\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/system_card.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | float\" cannot be assigned to parameter \"x\" of type \"ConvertibleToFloat\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/system_card.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | float\" cannot be assigned to parameter \"x\" of type \"ConvertibleToFloat\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/tool_evidence.py",
+      "rule": "reportCallIssue",
+      "message": "No overloads for \"__init__\" match the provided arguments"
+    },
+    {
+      "file": "nexo/tool_evidence.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"dict[bytes, bytes]\" cannot be assigned to parameter \"sanitized_input\" of type \"dict[str, object]\" in function \"__init__\""
+    },
+    {
+      "file": "nexo/tool_evidence.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | dict[list[bytes], _VT@dict]\" cannot be assigned to parameter \"iterable\" of type \"Iterable[list[bytes]]\" in function \"__init__\""
+    },
+    {
+      "file": "nexo/tool_evidence.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | Literal[0]\" cannot be assigned to parameter \"x\" of type \"ConvertibleToInt\" in function \"__new__\""
+    },
+    {
+      "file": "nexo/tool_evidence.py",
+      "rule": "reportArgumentType",
+      "message": "Argument of type \"object | Literal[0]\" cannot be assigned to parameter \"x\" of type \"ConvertibleToInt\" in function \"__new__\""
+    }
+  ]
+}

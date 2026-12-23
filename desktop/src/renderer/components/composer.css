@@ -1,0 +1,140 @@
+/* Compositor de mensaje (Composer): cuadro .cmp, fila inferior, popovers de comandos y menciones.
+   El aspecto base de .cmp / .send / .cmp:focus-within vive en la pantalla; aqui solo el interior.
+   Solo tokens de theme.css; motion con transform/opacity. */
+
+.cmp-root { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+
+/* Ancla del cuadro: los popovers se posicionan encima de el. */
+.cmp-anchor { position: relative; width: 100%; }
+
+/* --- Sugerencias iniciales (chips discretos sobre el cuadro) --- */
+.cmp-suggest { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 4px; }
+.cmp-suggest .chip { max-width: 100%; }
+
+/* --- Interior del cuadro --- */
+.cmp { container-type: inline-size; position: relative; }
+.cmp.is-busy { opacity: 0.92; }
+.cmp-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 10px 12px 0; }
+
+.cmp .cmp-input {
+  display: block;
+  width: 100%;
+  min-height: 3.2em;
+  max-height: 200px;
+  resize: none;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--tx);
+  padding: 12px 16px 2px;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.cmp-root--home .cmp .cmp-input { min-height: 4.7em; padding: 14px 18px 6px; font-size: 15px; }
+.cmp .cmp-input:focus-visible { outline: 0; }
+.cmp .cmp-input:disabled { cursor: not-allowed; opacity: 0.7; }
+
+/* Acotada a .cmp-root: el compositor de Inicio (HomeScreen) usa .cmp sin .cmp-root y conserva el relleno de shell.css. */
+.cmp-root .cmp-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 4px 8px 8px; }
+.cmp-root--home .cmp-bar { padding: 6px 10px 10px; }
+.cmp-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
+.cmp-actions { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; margin-inline-start: auto; min-width: 0; max-width: 100%; }
+.cmp-actions .chip { flex-shrink: 1; min-width: 0; }
+.cmp-actions .send { flex-shrink: 0; }
+.cmp-hint { margin-inline-start: auto; margin-right: 4px; white-space: nowrap; color: var(--tx2); }
+.cmp-dim { color: var(--tx2); white-space: pre; }
+/* Cambio de modelo o esfuerzo pedido y aun sin confirmar: aviso dentro del chip. */
+.cmp-pending { color: var(--warn); white-space: pre; }
+/* Chip de modelo: con un nombre largo se recorta solo el nombre; esfuerzo y «pendiente» no se pierden. */
+.cmp-model-chip .t { display: flex; min-width: 0; }
+.cmp-model-chip .cmp-model-name { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.cmp-model-chip .cmp-dim,
+.cmp-model-chip .cmp-pending { flex-shrink: 0; }
+.cmp-bar .chip { max-width: 260px; }
+
+/* Ayuda «/ comandos · @ archivos» del compositor de conversacion: sin umbral fijo, se decide por el
+   hueco real. Es un elemento de la barra entre los controles y el grupo modelo + Enviar que toma solo
+   el sobrante de la fila (flex-basis 0, min-width 0 y contain: inline-size: no aporta ancho intrinseco
+   y nunca empuja el grupo a otra fila). Si su texto no cabe en ese hueco, salta a una segunda linea
+   (el ::before de ancho 0 ocupa la primera) que el alto fijo y overflow: hidden recortan: se oculta
+   entera, nunca a medias. El margen negativo anula el gap de 6 px de la barra para que la ayuda aporte
+   exactamente 0 px al reparto de filas (si no, la barra saltaria de fila 6 px antes que sin ayuda);
+   la separacion visible respecto al chip es el margen del texto, que si cuenta para decidir si cabe. */
+.cmp-root .cmp-hint {
+  flex: 1 1 0;
+  min-width: 0;
+  contain: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-content: flex-start;
+  height: 1.5em;
+  line-height: 1.5;
+  overflow: hidden;
+  margin: 0;
+  margin-inline-end: -6px;
+}
+.cmp-root .cmp-hint::before { content: ""; width: 0; height: 1.5em; }
+.cmp-root .cmp-hint > span { white-space: nowrap; margin-inline-end: 10px; }
+
+@container (max-width: 560px) {
+  .home-composer .cmp-hint { display: none; }
+}
+
+/* Detener: el glifo cuadrado va con un fondo neutro, no de acento. */
+.cmp .send.stop { background: var(--tx); color: var(--main); }
+.cmp .send:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Adjuntos y operaciones dentro del cuadro. */
+.cmp .attachment-operations,
+.cmp .attachment-list { margin: 0; padding: 10px 12px 0; max-width: none; }
+.cmp .attachment-operations { max-height: min(12rem, 30dvh); }
+
+.cmp-error { margin: 0; padding: 0 6px; color: var(--bad); font-size: var(--fxs); }
+
+/* --- Popovers anclados encima del cuadro: paleta de comandos y menciones --- */
+.cmp-pop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 6px);
+  z-index: 30;
+  min-width: 0;
+  max-width: none;
+  max-height: min(22rem, 50vh);
+  overflow-y: auto;
+  transform-origin: bottom center;
+  animation: pop var(--dur-2) var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"]) .cmp-pop { animation: none; }
+}
+
+.cmp-palette { display: flex; flex-direction: column; gap: 1px; }
+.cmp-palette--empty { padding: 10px; color: var(--tx3); font-size: var(--fsm); }
+
+.cmp-opt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  min-height: var(--row);
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--tx);
+  font-size: var(--fsm);
+  text-align: left;
+  cursor: pointer;
+}
+.cmp-opt:hover,
+.cmp-opt.is-active { background: var(--s2); }
+.cmp-opt__head { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.cmp-opt__head code { font-family: var(--mono); color: var(--acc); font-weight: 600; }
+.cmp-opt__head span { color: var(--tx2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cmp-opt__meta { white-space: normal; }
+
+.cmp-mentions { list-style: none; margin: 0; display: flex; flex-direction: column; gap: 1px; }
+.cmp-mentions li { display: flex; }
+.cmp-mentions .cmp-opt { font-family: var(--mono); font-size: 12px; flex-direction: row; align-items: center; }

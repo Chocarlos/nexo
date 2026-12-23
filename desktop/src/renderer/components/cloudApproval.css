@@ -1,0 +1,30 @@
+/* Consentimiento de salida a la nube (ApprovalModalView) sobre el Dialog v1.
+   Solo tokens de theme.css. */
+
+.cloud-dlg { width: min(600px, 100%); }
+.cloud-body { gap: 14px; }
+.cloud-kind { display: flex; }
+.cloud-kind .pill { display: inline-flex; align-items: center; gap: 6px; }
+.cloud-files { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.cloud-files .tag { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: rtl; text-align: left; color: var(--tx2); }
+
+.cloud-egress { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border: 1px solid var(--line2); border-radius: var(--r-lg); background: var(--s2); }
+.cloud-egress .h2 { color: var(--tx); }
+.cloud-sub { font-size: var(--fsm); font-weight: 600; color: var(--tx); margin-top: 4px; }
+.cloud-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; margin: 0; }
+.cloud-facts > div { display: contents; }
+.cloud-facts dt { color: var(--tx3); font-size: var(--fxs); }
+.cloud-facts dd { margin: 0; color: var(--tx); font-size: var(--fsm); overflow-wrap: anywhere; }
+.cloud-atts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.cloud-atts li { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border-radius: var(--r-md); background: var(--s1); }
+.cloud-atts strong { font-size: var(--fsm); color: var(--tx); overflow-wrap: anywhere; }
+.cloud-bad { color: var(--bad); font-size: var(--fsm); }
+
+.cloud-strict { display: flex; flex-direction: column; gap: 6px; }
+.cloud-strict-lead { display: flex; gap: 6px; align-items: flex-start; color: var(--tx2); }
+.cloud-strict-lead .ic { margin-top: 2px; color: var(--warn); flex: none; }
+.cloud-strict .field.is-invalid { border-color: var(--bad); }
+.cloud-token.ok { color: var(--ok); }
+
+.cloud-foot { align-items: center; flex-wrap: wrap; }
+.cloud-foot .grow { flex: 1; }

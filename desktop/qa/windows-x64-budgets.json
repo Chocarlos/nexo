@@ -1,0 +1,10 @@
+{
+  "rendererVisibleMs": 10000,
+  "readyObservedMs": 30000,
+  "uiUsableMs": 35000,
+  "localCommandVisibleMs": 10000,
+  "warmLocalCommandVisibleMs": 2000,
+  "idleRssSumBytes": 805306368,
+  "handshakeTimeouts": 0,
+  "sidecarRetries": 0
+}

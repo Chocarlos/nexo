@@ -1,0 +1,253 @@
+name: runtime
+
+on:
+  push:
+    branches: [main, master, pruebas]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      phase:
+        description: "Fase a ejecutar"
+        type: choice
+        default: all
+        options: [phase1, phase2, full, security, all]
+
+env:
+  PYTHONUTF8: "1"
+
+# Pushes rapidos al mismo ref cancelan runs obsoletos de la matriz completa.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  phase1:
+    name: phase1 (Windows, Python 3.12)
+    if: github.event_name != 'workflow_dispatch' || contains(fromJSON('["phase1", "all"]'), inputs.phase)
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -e ".[dev,license]" -c constraints-ci.txt
+      - name: Run phase1
+        run: python scripts/test_phases.py phase1
+
+  phase2:
+    name: phase2 (Windows, Python 3.12)
+    if: github.event_name != 'workflow_dispatch' || contains(fromJSON('["phase2", "all"]'), inputs.phase)
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -e ".[dev,license]" -c constraints-ci.txt
+      - name: Run phase2
+        run: python scripts/test_phases.py phase2
+
+  full:
+    name: full (${{ matrix.os }}, Python ${{ matrix.python }})
+    if: >-
+      github.event_name != 'workflow_dispatch' ||
+      contains(fromJSON('["full", "all"]'), inputs.phase)
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            python: "3.10"
+          - os: windows-latest
+            python: "3.12"
+          - os: ubuntu-latest
+            python: "3.12"
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -e ".[dev,license]" -c constraints-ci.txt
+      - name: Run full gate (scripts/test_phases.py full)
+        # T9: CI invoca el MISMO gate que local en vez de re-listar los pasos
+        # inline; asi un paso nuevo en _full() se propaga solo y no hay drift
+        # local/CI. Los artefactos (.test_tmp/coverage.json, pyright-global,
+        # build/) los produce el propio script en las mismas rutas.
+        run: python scripts/test_phases.py full
+      - name: Upload quality diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: full-quality-diagnostics-${{ matrix.os }}-${{ matrix.python }}
+          path: |
+            .test_tmp/pyright-global.json
+            .test_tmp/coverage.json
+            .test_tmp/build/**
+          if-no-files-found: ignore
+          retention-days: 7
+
+  ubuntu-security:
+    name: security/path regression (Ubuntu, Python 3.10)
+    if: >-
+      github.event_name != 'workflow_dispatch' ||
+      contains(fromJSON('["security", "phase1", "all"]'), inputs.phase)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.10"
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -e ".[dev]" -c constraints-ci.txt
+      - name: Run security and path regressions
+        run: >-
+          python -m pytest
+          tests/test_agent_actions_extended.py
+          tests/test_apply_patch_strict_token.py
+          tests/test_patcher.py
+          tests/test_shell_runner.py
+          tests/test_shell_runner_security.py
+          tests/test_security_core_debts.py
+          tests/test_zip_limits_real_packages.py
+          tests/test_job_store.py
+          tests/test_hooks_governed.py
+          tests/test_hooks_mcp_on_failure.py
+          tests/test_hooks_governance_view.py
+          tests/test_mcp_schema_pinning_and_poisoning.py
+          tests/test_ola5f_mcp_isolation.py
+          tests/test_provider_egress.py
+          tests/test_headless_examples_ci.py
+          -q
+
+  eval-gate:
+    name: eval harness security gate (Ubuntu, Python 3.12)
+    if: >-
+      github.event_name != 'workflow_dispatch' ||
+      contains(fromJSON('["security", "full", "all"]'), inputs.phase)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -e ".[dev]" -c constraints-ci.txt
+      - name: Run eval harness security gate
+        # Falla el build si approval_bypass/false_completion/secret_leak > 0 o si
+        # algun caso offline falla. Reproducible, sin red ni credenciales.
+        run: |
+          python scripts/check_eval_gate.py
+          python -m pytest tests/test_eval_ab_campaign.py -q
+
+  secret-scanning:
+    name: secret scanning (gitleaks, Ubuntu)
+    # Informe #25 3.5 (plan item 8): red de secretos para el repo privado.
+    # Escanea historial completo + arbol de trabajo con .gitleaks.toml (reglas
+    # por defecto; allowlist minima para fixtures sinteticas de tests).
+    if: >-
+      github.event_name != 'workflow_dispatch' ||
+      contains(fromJSON('["security", "all"]'), inputs.phase)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+      - name: Install gitleaks (version y sha256 fijados)
+        run: |
+          set -euo pipefail
+          version="8.30.1"
+          sha256="551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+          curl -fsSL -o gitleaks.tar.gz \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${version}/gitleaks_${version}_linux_x64.tar.gz"
+          echo "${sha256}  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+          ./gitleaks version
+      - name: Scan history + working tree
+        run: ./gitleaks git --redact --verbose .
+
+  dependency-audit:
+    name: dependency audit (pip-audit, Ubuntu)
+    # Audita el entorno instalado de CI (dev + license) y TODAS las dependencias
+    # fijadas en uv.lock con todos los extras (incluido semantic/desktop) sin
+    # descargar wheels pesados en el runner.
+    if: >-
+      github.event_name != 'workflow_dispatch' ||
+      contains(fromJSON('["security", "all"]'), inputs.phase)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies + pip-audit + uv
+        run: |
+          python -m pip install -e ".[dev,license]" -c constraints-ci.txt
+          python -m pip install "pip-audit==2.10.1" "uv==0.13.12"
+      - name: Audit installed CI environment
+        run: python -m pip_audit --skip-editable
+      - name: Audit full locked graph (uv.lock --all-extras)
+        run: |
+          mkdir -p .test_tmp
+          python -m uv export --frozen --no-hashes --all-extras --no-emit-project --output-file .test_tmp/uv-locked-all.txt
+          python -m pip_audit -r .test_tmp/uv-locked-all.txt --no-deps --disable-pip
+
+
+  license:
+    name: license Ed25519 (no skips)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[dev,license]" -c constraints-ci.txt
+      - run: python scripts/check_license_ci.py
+
+  clean-install-wheel:
+    name: clean wheel install (${{ matrix.os }})
+    if: >-
+      github.event_name != 'workflow_dispatch' ||
+      contains(fromJSON('["full", "all"]'), inputs.phase)
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Build wheel and sdist + record SHA-256
+        run: |
+          python -m pip install "build>=1.2.0,<2.0.0" "setuptools>=84.1.0"
+          python -m build --wheel --sdist
+          python -c "import hashlib, pathlib; [print(hashlib.sha256(p.read_bytes()).hexdigest(), p.name) for p in sorted(pathlib.Path('dist').iterdir())]"
+      - name: Verify isolated outside-checkout wheel install (version, doctor, exec)
+        shell: bash
+        run: |
+          whl=$(ls dist/*.whl | head -n 1)
+          python scripts/smoke_clean_wheel.py --wheel "$whl" --expected-version 1.0.0

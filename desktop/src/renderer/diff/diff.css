@@ -1,0 +1,168 @@
+/* Visor de diff y panel «Cambios» (prefijos .dv / .cp). Los colores salen de los
+   tokens de theme.css. */
+
+/* --- Visor de un archivo --- */
+.dv {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  flex: 1;
+  font-family: var(--mono);
+  background: var(--main);
+}
+.dv-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px 8px 12px;
+  background: var(--side);
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+  font-family: var(--font);
+}
+.dv-path {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--tx);
+  direction: rtl;
+  text-align: left;
+}
+.dv-counts { display: inline-flex; gap: 6px; font-size: 12px; font-family: var(--mono); }
+.dv-status { min-width: 12px; text-align: center; }
+.dv-note { margin: 0; padding: 8px 12px; font-family: var(--font); }
+/* El texto va en --tx: --warn sobre --warnw se queda en 4.4:1 en claro. El tono de aviso
+   lo da la franja izquierda. */
+.dv-warn { color: var(--tx); background: var(--warnw); box-shadow: inset 3px 0 0 var(--warn); }
+
+.dv-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  container-type: inline-size;
+  font-size: 12px;
+  line-height: 20px;
+}
+.dv-body:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
+.dv-rows { width: max-content; min-width: 100%; }
+.dv-rows-virtual { position: relative; }
+
+.dv .dl {
+  display: grid;
+  grid-template-columns: 40px 40px 16px minmax(max-content, 1fr);
+  white-space: pre;
+  height: 20px;
+}
+/* Combinador de hijo: el marcador .dv-nonl va DENTRO de la 4a celda y no debe heredar
+   las reglas de las columnas de numeros. */
+.dv .dl > span:nth-child(-n + 2) { text-align: right; padding-right: 8px; color: var(--tx3); user-select: none; }
+.dv .dl > span:nth-child(3) { user-select: none; text-align: center; }
+/* Sobre el tinte de add/del el gris terciario baja de 4.5:1 en oscuro: se sube a tx2. */
+.dv .dl.add > span:nth-child(-n + 2),
+.dv .dl.del > span:nth-child(-n + 2) { color: var(--tx2); }
+.dv .dl.add { background: var(--addbg); color: var(--tx); }
+.dv .dl.add > span:nth-child(3) { color: var(--ok); }
+.dv .dl.del { background: var(--delbg); color: var(--tx); }
+.dv .dl.del > span:nth-child(3) { color: var(--bad); }
+.dv .dl.ctx { color: var(--tx2); }
+.dv-nonl { color: var(--tx3); font-style: italic; font-family: var(--font); font-size: 11px; user-select: none; }
+.dv .dl.add .dv-nonl,
+.dv .dl.del .dv-nonl { color: var(--tx2); }
+
+.dv .hunk {
+  display: block;
+  height: 28px;
+  padding: 0;
+  background: var(--s2);
+  color: var(--tx2);
+  font-size: 11.5px;
+  line-height: 28px;
+  flex-wrap: nowrap;
+}
+.dv .dv-fold { height: 26px; line-height: 26px; }
+/* Pegado al borde izquierdo: las acciones no se pierden al desplazar en horizontal. */
+.dv-hunk-in {
+  position: sticky;
+  left: 0;
+  width: 100cqw;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  padding: 0 8px 0 12px;
+}
+.dv-hunk-t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dv-hunk-acts { display: inline-flex; gap: 2px; flex: none; }
+.dv .hunk .btn.sm { font-family: var(--font); }
+
+/* --- Panel «Cambios» --- */
+.cp {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  background: var(--side);
+  color: var(--tx);
+  font-family: var(--font);
+}
+.cp-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  flex-wrap: wrap;
+}
+.cp-head h2 { margin: 0; }
+.cp-notice { flex: none; margin: 0 12px 8px; padding: 8px 10px; border-radius: 8px; background: var(--s1); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
+.cp-notice strong { font-size: var(--fsm); font-weight: 600; color: var(--tx); }
+.cp-notice p { margin: 0; font-size: var(--fxs); color: var(--tx2); }
+.cp-notice-approved { background: var(--warnw); border-color: transparent; }
+.cp-notice-approved strong { color: var(--warn); }
+.cp-notice-rejected { background: var(--badw); border-color: transparent; }
+.cp-notice-rejected strong { color: var(--bad); }
+.cp-totals { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fxs); color: var(--tx3); font-family: var(--mono); }
+.cp-list {
+  flex: none;
+  max-height: 34%;
+  overflow: auto;
+  margin: 0;
+  padding: 0 6px 8px;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+.cp-list .row { min-height: 30px; }
+.cp-list .row .ttl { font-size: 12px; direction: rtl; text-align: left; }
+.cp-list .row .mono.meta { min-width: 12px; text-align: center; }
+.cp-list .row .add,
+.cp-list .row .del { font-size: 12px; }
+.cp-view { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.cp-empty { padding: 24px 16px; display: flex; flex-direction: column; gap: 4px; }
+.cp-empty strong { font-size: var(--fsm); font-weight: 600; }
+.cp-empty p { margin: 0; }
+.cp-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.cp-foot .ic { color: var(--tx3); }
+.cp-foot .meta { flex: 1; min-width: 0; }
+
+/* --- Dialogo de confirmacion --- */
+.cp-dlg { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.cp-dlg h3 { margin: 0; font-size: 16px; font-weight: 600; }
+.cp-dlg p { margin: 0; color: var(--tx2); font-size: var(--fsm); }
+.cp-dlg ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; max-height: 180px; overflow: auto; }
+.cp-dlg li { font-family: var(--mono); font-size: 12px; color: var(--tx2); display: flex; gap: 8px; }
+.cp-dlg li .ttl { direction: rtl; text-align: left; }
+.cp-dlg .cp-err { color: var(--bad); }
+.cp-dlg .cp-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }

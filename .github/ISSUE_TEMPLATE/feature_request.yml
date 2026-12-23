@@ -1,0 +1,23 @@
+name: Proponer una mejora
+description: Una necesidad o un flujo de usuario que Nexo debería resolver.
+title: "[Propuesta]: "
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Necesidad
+      description: Describe qué intentas hacer, dónde te detienes y cómo te afecta.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Comportamiento propuesto
+      description: Explica el flujo que esperas usar y cómo reconocerías que funciona.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas o solución actual
+      description: Opcional. Cuenta cómo lo resuelves hoy y qué limitaciones encuentras.

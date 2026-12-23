@@ -1,0 +1,26 @@
+{
+  "schema": "nexo.sidecar_reproducibility",
+  "date": "2026-10-25",
+  "commits": [
+    "0c83bea8553b04a6e465b393a2b647add1a92728",
+    "853b9083"
+  ],
+  "difference": "docs/desktop-release*.md only; frozen source unchanged",
+  "command": "python scripts/build_desktop_sidecar.py",
+  "result": "identical binary and PYZ SHA-256",
+  "manifest": {
+    "platform": "win32",
+    "pyinstaller": "6.22.3",
+    "python": "3.12.15",
+    "pythonhashseed": "0",
+    "pyz_sha256": "91cbaf5f7cb57b52498a5ba11670fdb77c8cff64c4ccaacba3e0e0790c300350",
+    "sha256": "4b746a9ac54fd8483b4252bfb9fe92214211abaf31df510a6f1a994ce232e652",
+    "source_date_epoch": "1704067200"
+  },
+  "limitations": [
+    "same machine, platform, architecture and installed dependency set",
+    "not an equality claim after bundled source changes",
+    "wheel and sdist not certified byte-reproducible",
+    "other native platforms not executed by this check"
+  ]
+}

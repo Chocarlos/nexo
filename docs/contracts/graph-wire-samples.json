@@ -1,0 +1,473 @@
+{
+  "graph.answers": {
+    "dependencies": {
+      "answer": {
+        "kind": "dependencies",
+        "nodeIds": [
+          "a.py",
+          "dependency.py",
+          "helper.py"
+        ],
+        "sections": [],
+        "source": "runtime",
+        "text": "a.py depende de 2 archivos: dependency.py, helper.py.",
+        "truncated": false,
+        "usesModel": false,
+        "values": {
+          "dependencies": 2,
+          "list": "dependency.py, helper.py",
+          "path": "a.py"
+        }
+      },
+      "conversation_id": "a",
+      "id": "req",
+      "type": "graph.answer"
+    },
+    "hubs": {
+      "answer": {
+        "kind": "hubs",
+        "nodeIds": [
+          "a.py",
+          "b.py",
+          "dependency.py",
+          "helper.py"
+        ],
+        "sections": [],
+        "source": "runtime",
+        "text": "Modulos mas conectados (relaciones con otros archivos): a.py (4), b.py (2), dependency.py (2), helper.py (1).",
+        "truncated": false,
+        "usesModel": false,
+        "values": {
+          "count": 4,
+          "list": "a.py (4), b.py (2), dependency.py (2), helper.py (1)"
+        }
+      },
+      "conversation_id": "a",
+      "id": "req",
+      "type": "graph.answer"
+    },
+    "impact": {
+      "answer": {
+        "kind": "impact",
+        "nodeIds": [
+          "dependency.py",
+          "a.py",
+          "b.py"
+        ],
+        "sections": [],
+        "source": "runtime",
+        "text": "Impacto de dependency.py: 2 dependientes y 0 tests.",
+        "truncated": false,
+        "usesModel": false,
+        "values": {
+          "dependents": 2,
+          "path": "dependency.py",
+          "risk": 0,
+          "tests": 0
+        }
+      },
+      "conversation_id": "a",
+      "id": "req",
+      "type": "graph.answer"
+    },
+    "node_missing": {
+      "answer": {
+        "kind": "node_missing",
+        "nodeIds": [],
+        "sections": [],
+        "source": "runtime",
+        "text": "Indica una ruta o selecciona un nodo.",
+        "truncated": false,
+        "usesModel": false,
+        "values": {}
+      },
+      "conversation_id": "a",
+      "id": "req",
+      "type": "graph.answer"
+    },
+    "path_found": {
+      "answer": {
+        "kind": "path_found",
+        "nodeIds": [
+          "b.py",
+          "dependency.py"
+        ],
+        "sections": [],
+        "source": "runtime",
+        "text": "Camino: b.py -> dependency.py",
+        "truncated": false,
+        "usesModel": false,
+        "values": {
+          "from": "b.py",
+          "steps": "b.py -> dependency.py",
+          "to": "dependency.py"
+        }
+      },
+      "conversation_id": "a",
+      "id": "req",
+      "type": "graph.answer"
+    },
+    "tests": {
+      "answer": {
+        "kind": "tests",
+        "nodeIds": [
+          "a.py",
+          "tests/test_a.py"
+        ],
+        "sections": [],
+        "source": "runtime",
+        "text": "Tests que cubren a.py: 1: tests/test_a.py.",
+        "truncated": false,
+        "usesModel": false,
+        "values": {
+          "list": "tests/test_a.py",
+          "path": "a.py",
+          "tests": 1
+        }
+      },
+      "conversation_id": "a",
+      "id": "req",
+      "type": "graph.answer"
+    }
+  },
+  "graph.impact.result": {
+    "conversation_id": "a",
+    "id": "req",
+    "impact": {
+      "available": true,
+      "fallback": "risk_policy",
+      "graph_contract_name": "nexo.graph",
+      "graph_contract_version": "0.1.0",
+      "impact": {
+        "affected_tests": [],
+        "affected_tests_count": 0,
+        "changed_paths": [
+          "dependency.py"
+        ],
+        "direct_dependents": [
+          "a.py",
+          "b.py"
+        ],
+        "direct_dependents_count": 2,
+        "recommendation": "Cambiar 1 archivo(s) afecta 2 dependiente(s) directo(s) y 0 test(s). Riesgo estructural: medium.",
+        "risk_level": "medium",
+        "transitive_risk": [],
+        "transitive_risk_count": 0,
+        "truncated": false
+      },
+      "paths": [
+        "dependency.py"
+      ],
+      "ready": true
+    },
+    "type": "graph.impact.result"
+  },
+  "graph.snapshot": {
+    "conversation_id": "a",
+    "id": "req",
+    "snapshot": {
+      "available": true,
+      "backend": "DictGraphBackend",
+      "backend_reason": "",
+      "build_aborted": false,
+      "building": false,
+      "builtAt": "2026-01-01T00:00:00Z",
+      "built_at": "2026-01-01T00:00:00Z",
+      "communities": [
+        {
+          "id": "community-743633a21105",
+          "source": "graph",
+          "title": "Comunidad 1"
+        }
+      ],
+      "communities_available": true,
+      "edge_count": 6,
+      "edges": [
+        {
+          "confidence": 1.0,
+          "dst": "dependency.py",
+          "kind": "imports",
+          "src": "a.py"
+        },
+        {
+          "confidence": 1.0,
+          "dst": "helper.py",
+          "kind": "imports",
+          "src": "a.py"
+        },
+        {
+          "confidence": 1.0,
+          "dst": "a.py",
+          "kind": "imports",
+          "src": "b.py"
+        },
+        {
+          "confidence": 1.0,
+          "dst": "dependency.py",
+          "kind": "imports",
+          "src": "b.py"
+        },
+        {
+          "confidence": 1.0,
+          "dst": "a.py",
+          "kind": "imports",
+          "src": "tests/test_a.py"
+        },
+        {
+          "confidence": 0.8,
+          "dst": "tests/test_a.py",
+          "kind": "tested_by",
+          "src": "a.py"
+        }
+      ],
+      "edges_by_kind": {
+        "imports": 5,
+        "tested_by": 1
+      },
+      "exportTruncated": false,
+      "fallback": "BFS/risk_policy/retrieval_default",
+      "files_tracked": 5,
+      "graph_contract_name": "nexo.graph",
+      "graph_contract_version": "0.1.0",
+      "node_count": 10,
+      "nodes": [
+        {
+          "community": "community-743633a21105",
+          "description": null,
+          "id": "a.py",
+          "kind": "module",
+          "lineno": 1,
+          "loc": 6,
+          "name": "a.py",
+          "path": "a.py",
+          "riskScore": 0.0,
+          "risk_score": 0.0,
+          "testCoverage": null
+        },
+        {
+          "community": "community-743633a21105",
+          "description": null,
+          "id": "b.py",
+          "kind": "module",
+          "lineno": 1,
+          "loc": 6,
+          "name": "b.py",
+          "path": "b.py",
+          "riskScore": 0.0,
+          "risk_score": 0.0,
+          "testCoverage": null
+        },
+        {
+          "community": "community-743633a21105",
+          "description": null,
+          "id": "dependency.py",
+          "kind": "module",
+          "lineno": 1,
+          "loc": 2,
+          "name": "dependency.py",
+          "path": "dependency.py",
+          "riskScore": 0.0,
+          "risk_score": 0.0,
+          "testCoverage": null
+        },
+        {
+          "community": "community-743633a21105",
+          "description": null,
+          "id": "helper.py",
+          "kind": "module",
+          "lineno": 1,
+          "loc": 2,
+          "name": "helper.py",
+          "path": "helper.py",
+          "riskScore": 0.0,
+          "risk_score": 0.0,
+          "testCoverage": null
+        },
+        {
+          "community": "community-743633a21105",
+          "description": null,
+          "id": "tests/test_a.py",
+          "kind": "test",
+          "lineno": 1,
+          "loc": 5,
+          "name": "test_a.py",
+          "path": "tests/test_a.py",
+          "riskScore": 0.0,
+          "risk_score": 0.0,
+          "testCoverage": null
+        },
+        {
+          "community": "community-743633a21105",
+          "description": null,
+          "id": "a.py::entry",
+          "kind": "function",
+          "lineno": 5,
+          "loc": 6,
+          "name": "entry",
+          "path": "a.py",
+          "riskScore": 0.0,
+          "risk_score": 0.0,
+          "testCoverage": null
+        },
+        {
+          "community": "community-743633a21105",
+          "description": null,
+          "id": "b.py::main",
+          "kind": "function",
+          "lineno": 5,
+          "loc": 6,
+          "name": "main",
+          "path": "b.py",
+          "riskScore": 0.0,
+          "risk_score": 0.0,
+          "testCoverage": null
+        },
+        {
+          "community": "community-743633a21105",
+          "description": null,
+          "id": "dependency.py::value",
+          "kind": "function",
+          "lineno": 1,
+          "loc": 2,
+          "name": "value",
+          "path": "dependency.py",
+          "riskScore": 0.0,
+          "risk_score": 0.0,
+          "testCoverage": null
+        },
+        {
+          "community": "community-743633a21105",
+          "description": null,
+          "id": "helper.py::util",
+          "kind": "function",
+          "lineno": 1,
+          "loc": 2,
+          "name": "util",
+          "path": "helper.py",
+          "riskScore": 0.0,
+          "risk_score": 0.0,
+          "testCoverage": null
+        },
+        {
+          "community": "community-743633a21105",
+          "description": null,
+          "id": "tests/test_a.py::test_entry",
+          "kind": "function",
+          "lineno": 4,
+          "loc": 5,
+          "name": "test_entry",
+          "path": "tests/test_a.py",
+          "riskScore": 0.0,
+          "risk_score": 0.0,
+          "testCoverage": null
+        }
+      ],
+      "ready": true,
+      "truncated": false
+    },
+    "type": "graph.snapshot"
+  },
+  "graph.subgraph.result": {
+    "conversation_id": "a",
+    "id": "req",
+    "subgraph": {
+      "available": true,
+      "edges": [
+        {
+          "confidence": 1.0,
+          "dst": "dependency.py",
+          "kind": "imports",
+          "src": "a.py"
+        },
+        {
+          "confidence": 1.0,
+          "dst": "helper.py",
+          "kind": "imports",
+          "src": "a.py"
+        },
+        {
+          "confidence": 1.0,
+          "dst": "a.py",
+          "kind": "imports",
+          "src": "b.py"
+        },
+        {
+          "confidence": 1.0,
+          "dst": "dependency.py",
+          "kind": "imports",
+          "src": "b.py"
+        },
+        {
+          "confidence": 1.0,
+          "dst": "a.py",
+          "kind": "imports",
+          "src": "tests/test_a.py"
+        },
+        {
+          "confidence": 0.8,
+          "dst": "tests/test_a.py",
+          "kind": "tested_by",
+          "src": "a.py"
+        }
+      ],
+      "fallback": "no_subgraph",
+      "graph_contract_name": "nexo.graph",
+      "graph_contract_version": "0.1.0",
+      "max_nodes": 10,
+      "nodes": [
+        {
+          "id": "a.py",
+          "kind": "module",
+          "lineno": 1,
+          "name": "a.py",
+          "path": "a.py",
+          "risk_score": 0.0
+        },
+        {
+          "id": "a.py::entry",
+          "kind": "function",
+          "lineno": 5,
+          "name": "entry",
+          "path": "a.py",
+          "risk_score": 0.0
+        },
+        {
+          "id": "b.py",
+          "kind": "module",
+          "lineno": 1,
+          "name": "b.py",
+          "path": "b.py",
+          "risk_score": 0.0
+        },
+        {
+          "id": "dependency.py",
+          "kind": "module",
+          "lineno": 1,
+          "name": "dependency.py",
+          "path": "dependency.py",
+          "risk_score": 0.0
+        },
+        {
+          "id": "helper.py",
+          "kind": "module",
+          "lineno": 1,
+          "name": "helper.py",
+          "path": "helper.py",
+          "risk_score": 0.0
+        },
+        {
+          "id": "tests/test_a.py",
+          "kind": "test",
+          "lineno": 1,
+          "name": "test_a.py",
+          "path": "tests/test_a.py",
+          "risk_score": 0.0
+        }
+      ],
+      "ready": true,
+      "root": "a.py",
+      "truncated": false
+    },
+    "type": "graph.subgraph.result"
+  }
+}

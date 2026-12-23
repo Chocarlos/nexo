@@ -1,0 +1,15 @@
+{
+  "schema": "nexo.desktop_target_matrix",
+  "ci_modes": {
+    "push": "se ejecuta en cada push/PR del workflow tests",
+    "manual": "solo con workflow_dispatch y phase=desktop-<id> (runner de pago bloqueado por facturacion; manual hasta las Olas 6-7)"
+  },
+  "targets": [
+    {"id": "windows-x64", "platform": "windows", "architecture": "x64", "minimum_os": "Windows 10/11", "runner": "windows-latest", "ci": "push"},
+    {"id": "windows-arm64", "platform": "windows", "architecture": "arm64", "minimum_os": "Windows 11 on ARM64", "runner": "windows-11-arm", "ci": "push"},
+    {"id": "macos-x64", "platform": "macos", "architecture": "x64", "minimum_os": "macOS 13+", "runner": "macos-15-intel", "ci": "manual"},
+    {"id": "macos-arm64", "platform": "macos", "architecture": "arm64", "minimum_os": "macOS 13+", "runner": "macos-latest", "ci": "push"},
+    {"id": "linux-x64", "platform": "linux", "architecture": "x64", "minimum_os": "Ubuntu 22.04+", "runner": "ubuntu-latest", "ci": "push"},
+    {"id": "linux-arm64", "platform": "linux", "architecture": "arm64", "minimum_os": "Ubuntu 22.04+", "runner": "ubuntu-24.04-arm", "ci": "push"}
+  ]
+}

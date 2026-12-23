@@ -1,0 +1,57 @@
+/* Avisos del sistema: banda de estado del motor y toasts. Solo tokens de theme.css;
+   el movimiento lo pone design/motion.tsx. */
+
+/* --- Banda del motor --- */
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  font-size: var(--fsm);
+  flex: none;
+  border-bottom: 1px solid var(--line);
+  color: var(--tx);
+}
+/* El texto va en --tx: el tono sobre su propio fondo tintado no llega a AA 4.5:1 en
+   claro (warn 4.43, bad 4.31, acento teal 4.19, coral 4.36). El tono queda en el icono
+   y la barra izquierda (no texto: basta 3:1). */
+.banner-info { background: var(--accw); box-shadow: inset 3px 0 0 var(--acc); --banner-tone: var(--acc); }
+.banner-warn { background: var(--warnw); box-shadow: inset 3px 0 0 var(--warn); --banner-tone: var(--warn); }
+.banner-bad { background: var(--badw); box-shadow: inset 3px 0 0 var(--bad); --banner-tone: var(--bad); }
+.banner .banner-ic,
+.banner .nl { flex: none; }
+.banner .banner-ic { color: var(--banner-tone); }
+
+/* --- Toasts --- */
+.toasts {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  width: min(380px, calc(100vw - 32px));
+  pointer-events: none;
+}
+.toast {
+  pointer-events: auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 10px 14px;
+  border-radius: var(--r-lg);
+  background: var(--s1);
+  border: 1px solid var(--line2);
+  box-shadow: var(--sh-pop);
+  font-size: var(--fsm);
+  color: var(--tx);
+}
+.toast-ic { flex: none; }
+.toast-info .toast-ic { color: var(--acc); }
+.toast-success .toast-ic { color: var(--ok); }
+.toast-warn .toast-ic { color: var(--warn); }
+.toast-error .toast-ic { color: var(--bad); }
+.toast-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }

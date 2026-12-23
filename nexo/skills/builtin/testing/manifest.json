@@ -1,0 +1,13 @@
+{
+  "id": "testing",
+  "name": "Testing",
+  "version": "1.0.0",
+  "api_version": "1",
+  "description": "Cierra huecos de comportamiento y ejecuta gates focalizados.",
+  "instructions": "SKILL.md",
+  "tools": ["read_related_tests", "read_file", "search_repo", "run_relevant_tests", "run_full_test_suite"],
+  "tool_scopes": {"run_relevant_tests": "write", "run_full_test_suite": "write"},
+  "allowed_modes": ["VALIDATE", "BUILD", "ANY"],
+  "output_contract": "report",
+  "trust_level": "declarative"
+}

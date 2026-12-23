@@ -1,0 +1,17 @@
+{
+  "assets": {
+    "linux/128x128.png": "ec89a70f3f1b3bee46ae707a418ab5a292c83333e84e66d7aaaf106202ac724a",
+    "linux/16x16.png": "96ac8bc242c692ffea0c5cac73a225ae18cf6bbc7504d2678d58296ca3e34fe0",
+    "linux/256x256.png": "01a4fd017559fbb8f7160e41aff0f18da40c5dfed9aa1cb104ee84783b588a0b",
+    "linux/32x32.png": "4cb90926c5db0e96313d78ce2e8b4ae16f7211f2d2d424f0c46c4ba690bab67e",
+    "linux/48x48.png": "5df4e885ff39664c887caf920d5e4c251fed720876125326fac89516d8cc3537",
+    "linux/512x512.png": "d7b743b78b0f9fd1ad5bdf8909f42da8202e149df28c79ebc206126e94be60bf",
+    "linux/64x64.png": "624bf1a4142cdb74c6d253622d990256c6c8c8e1574d6c4fdd4e9f015cf560bf",
+    "nexo.icns": "7d812a1643be153323326b3443b23dcb5668dc6138ba04962082c6ad423469c9",
+    "nexo.ico": "4c17fe2ec796ddf12a99d4f3fc7dc3de73bbad45b748f84cba33108130837c34",
+    "nexo.png": "d7b743b78b0f9fd1ad5bdf8909f42da8202e149df28c79ebc206126e94be60bf"
+  },
+  "schema": 1,
+  "source": "../nexo-mark.svg",
+  "source_sha256": "d1408ce4af5a91d80d328797bb20523bcdd0041941b23658d523b31be71fc8fc"
+}

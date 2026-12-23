@@ -1,0 +1,13 @@
+{
+  "id": "documentation",
+  "name": "Documentacion",
+  "version": "1.0.0",
+  "api_version": "1",
+  "description": "Mantiene docs, contratos y claims alineados con el runtime.",
+  "instructions": "SKILL.md",
+  "tools": ["read_file", "search_repo", "propose_patch", "final_report"],
+  "tool_scopes": {"propose_patch": "write"},
+  "allowed_modes": ["BUILD", "REVIEW", "ANY"],
+  "output_contract": "patch",
+  "trust_level": "declarative"
+}

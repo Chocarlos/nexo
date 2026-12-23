@@ -1,0 +1,27 @@
+/* Pantalla Revisión: solo tokens de theme.css; sin animaciones propias. */
+.review{display:flex;flex-direction:column;gap:20px;min-width:0}
+.review-head{display:flex;flex-direction:column;gap:4px}
+/* Clase propia (no `.review section`) para no pisar el `section.cp` de ChangesPanel. */
+.review-sec{display:flex;flex-direction:column;gap:10px;min-width:0}
+.review-empty{display:flex;flex-direction:column;gap:5px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--s1);color:var(--tx2)}
+.review-table{padding:4px 0}
+.review-conflict{padding:14px;display:flex;flex-direction:column;gap:10px;border-color:var(--warnw)}
+.review-conflict-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.review-timeline{list-style:none;margin:0;padding:0 0 0 18px;border-left:1px solid var(--line2);display:flex;flex-direction:column}
+.review-timeline li{display:flex;align-items:center;gap:12px;padding:10px 0;flex-wrap:wrap}
+.review-timeline li>strong{flex:1;min-width:180px;font-weight:500}
+.review-actions{display:flex;gap:8px}
+.review-preview{padding:14px;max-height:55vh;overflow:auto}
+.review-error{color:var(--bad)}
+@media(max-width:600px){.review-timeline li>strong{min-width:0}}
+.review-head-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.review-root{overflow-wrap:anywhere}
+.review-git{padding:14px;display:flex;flex-direction:column;gap:8px}
+.review-counts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.review-paths{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
+.review-mission,.review-cleanup{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.review-cleanup code{overflow-wrap:anywhere}
+.review-point-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;width:100%}
+.review-point-head>strong{flex:1;min-width:180px;font-weight:500;overflow-wrap:anywhere}
+.review-timeline li{flex-direction:column;align-items:stretch}
+@media(max-width:600px){.review-point-head>strong{min-width:0}}

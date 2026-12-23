@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Seguridad o conducta / Security or conduct (privado / private)"
+    url: "mailto:dil343766@gmail.com"
+    about: "Envía vulnerabilidades o incidentes de conducta por correo privado; evita incluir datos sensibles en issues públicos."
