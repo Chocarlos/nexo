@@ -58,7 +58,7 @@ keyring = [
 # Verificacion local de licencias firmadas Ed25519. Free funciona sin esto; las
 # builds comerciales pueden instalar: pip install -e ".[license]"
 license = [
-  "cryptography>=46.0.7,<51.0.0",
+  "cryptography>=46.0.7,<52.0.0",
 ]
 # Build del sidecar congelado que empaqueta Electron. No es dependencia runtime.
 # Instalar con: pip install -e ".[desktop]"
