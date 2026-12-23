@@ -1,7 +1,7 @@
 # CI quality-gate toolchain pins.
 # Keep runtime dependencies in pyproject.toml/requirements*.txt; this file only
 # freezes tools whose diagnostics can change without source changes.
-build==1.5.0
+build==1.6.1
 coverage==7.14.0
 mypy==1.11.2
 pyinstaller==6.22.3
